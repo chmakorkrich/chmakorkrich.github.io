@@ -1,9 +1,10 @@
 ---
-title: "Fixing Image Toolkit Plugin for Obsidian"
+title: "ដោះស្រាយបញ្ហា Copy ក្នុង Image Toolkit សម្រាប់ Obsidian"
 date: 2026-06-10
 author: YUN Mony
+lang: km
 categories: [fixing,obsidian's plugin]
-description: "The walkthrough of how i identified the issue with the image toolkit and how i fixed it"
+description: "របៀបខ្ញុំរកមូលហេតុ និងកែបញ្ហា copy រូបភាពក្នុង Image Toolkit។"
 tags:
   - fixing obsidian's plugin
 image:
@@ -11,54 +12,56 @@ image:
   alt: "Image Toolkit Issue"
 ---
 
-## Image Toolkit — Copy Fix Investigaton
+## ដោះស្រាយបញ្ហា Copy ក្នុង Image Toolkit
 
-### The Problem
+### បញ្ហា
 ![](/assets/img/images/image-toolkit1.webp)
-I use Obsidian with the Image Toolkit plugin (v1.4.3). These days, the copy button
-stopped working — clicking it showed "Fail to copy the image!" every time. Zoom,
-rotate, flip, and everything else still worked fine. The plugin hadn't been updated
-in 9 months, so I knew the issue wasn't a bad plugin update.
+ខ្ញុំប្រើ Obsidian ជាមួយ plugin Image Toolkit (v1.4.3)។ ថ្មីៗនេះ ប៊ូតុង copy
+ឈប់ដំណើរការ។ រាល់ពេលចុច វាបង្ហាញ `Fail to copy the image!`។ មុខងារ zoom,
+rotate និង flip នៅដំណើរការធម្មតា។ Plugin មិនបាន update អស់ ៩ ខែហើយ
+ដូច្នេះខ្ញុំចាប់ផ្ដើមរកមូលហេតុពីការផ្លាស់ប្ដូរផ្សេងទៀត។
 
-### Investigation
-Let's do some investigation. 
+### ស្វែងរកមូលហេតុ
+ខ្ញុំចាប់ផ្ដើមមើល source code។
 
-I went to the original github repository. After exploring for a while, i found the `copyImage` method. Here's what it does:
+ក្នុង GitHub repository របស់ plugin ខ្ញុំរកឃើញ method `copyImage`។ វាធ្វើដូចនេះ៖
 ![](/assets/img/images/image-toolkit2.webp)
-1. Creates a new `Image` element
-2. Sets `image.crossOrigin = 'anonymous'` — this tells the browser to request
-   the image with CORS headers and reject it if those headers are missing
-3. Copies the `src` from the displayed image to this new element
-4. On load, draws the image onto a `<canvas>`
-5. Calls `canvas.toBlob()` to get the image data as a Blob
-6. Writes that Blob to the clipboard via `navigator.clipboard.write()`
+1. បង្កើត `Image` element ថ្មី។
+2. កំណត់ `image.crossOrigin = 'anonymous'` ដើម្បីសុំ image តាម CORS ហើយបដិសេធ
+   ប្រសិនបើ response គ្មាន CORS header ដែលត្រូវការ។
+3. ចម្លង `src` ពីរូបដែលកំពុងបង្ហាញទៅ element ថ្មី។
+4. ពេល load រួច គូររូបលើ `<canvas>`។
+5. ប្រើ `canvas.toBlob()` ដើម្បីទទួលទិន្នន័យរូបជា Blob។
+6. ប្រើ `navigator.clipboard.write()` ដើម្បីចម្លង Blob ទៅ clipboard។
 
-The `crossOrigin = 'anonymous'` flag caught my attention. It's there to allow
-copying images from external websites, but for local vault images it was never
-needed — the image and the app are on the same origin, so there's no cross-origin
-issue in the first place.
+ខ្ញុំចាប់អារម្មណ៍លើ `crossOrigin = 'anonymous'`។ វាមានប្រយោជន៍សម្រាប់រូបពី
+គេហទំព័រខាងក្រៅ ប៉ុន្តែរូបភាគច្រើនរបស់ខ្ញុំស្ថិតក្នុង vault ផ្ទាល់។ ខ្ញុំសាក
+ពិនិត្យថា setting នេះកំពុងរារាំងការចម្លងរូប local ឬអត់។
 
-Most of my images are store locally. so i wanna make a smart change on this to fix the issue.
-### Root Cause
-**Obsidian changed how it serves local resources.** Older versions served local
-vault images as same-origin `file://` or direct paths, so `crossOrigin` was a
-no-op and everything worked. Around the 1.8.x builds, Obsidian switched to an
-internal `app://obsidian.md/` protocol for local resources. This protocol doesn't
-return CORS headers, so:
+រូបភាគច្រើនរបស់ខ្ញុំរក្សាទុកក្នុងម៉ាស៊ីន ដូច្នេះខ្ញុំចង់កែតែចំណុចដែលបង្កបញ្ហា។
 
-- The browser enforces the CORS requirement from `crossOrigin = 'anonymous'`
-- The image either fails to load completely, or
-- The canvas gets marked as "tainted" (browser security restriction)
-- `canvas.toBlob()` returns `null` instead of a Blob
-- The plugin tries to create `new ClipboardItem({"image/png": null})` which
-  throws, and the error handler displays "Fail to copy the image!"
+### មូលហេតុ
 
-The plugin itself never changed — Obsidian's internal resource handling changed
-underneath it, breaking the assumption that `crossOrigin = 'anonymous'` is safe
-for all images.
-### The Fix
-Two changes to the `copyImage` method in `main.js`:
-#### 1. Remove `crossOrigin`
+**របៀប Obsidian ផ្ដល់ local resource បានផ្លាស់ប្ដូរ។** កំណែចាស់ផ្ដល់រូបក្នុង vault
+តាម `file://` ឬ path ផ្ទាល់។ នៅជុំវិញកំណែ 1.8.x វាចាប់ផ្ដើមប្រើ protocol
+`app://obsidian.md/` សម្រាប់ resource ទាំងនេះ។ Protocol នេះមិនផ្ដល់
+CORS header ដែល `crossOrigin` ទាមទារ។ លទ្ធផលអាចជា៖
+
+- Browser អនុវត្តលក្ខខណ្ឌ CORS ព្រោះមាន `crossOrigin = 'anonymous'`។
+- រូបអាច load មិនបាន ឬ
+- canvas ត្រូវបានកំណត់ថា `tainted` ដោយ browser។
+- `canvas.toBlob()` អាចផ្ដល់ `null` ជំនួស Blob។
+- `new ClipboardItem({"image/png": null})` បង្ក error ហើយ
+  plugin បង្ហាញ `Fail to copy the image!`។
+
+Plugin នៅដដែល ប៉ុន្តែការផ្លាស់ប្ដូររបស់ Obsidian ធ្វើឱ្យការសន្មតថា
+`crossOrigin = 'anonymous'` សុវត្ថិភាពសម្រាប់រូបគ្រប់ប្រភេទ លែងត្រឹមត្រូវ។
+
+### វិធីកែ
+
+ខ្ញុំកែ `copyImage` ក្នុង `main.js` ពីរចំណុច៖
+
+#### 1. ដក `crossOrigin` ចេញ
 ```js
 // BEFORE:
 let image = new Image();
@@ -69,10 +72,10 @@ image.src = imgEle.src;
 let image = new Image();
 image.src = imgEle.src;
 ```
-Since Image Toolkit is desktop-only (`isDesktopOnly: true`), all vault images
-are local files. No CORS is needed.
+Image Toolkit ប្រើតែលើ desktop (`isDesktopOnly: true`) ហើយរូបក្នុង vault
+ជារូប local។ ករណីនេះមិនត្រូវការ CORS ទេ។
 
-Or you can change the entire function to still work for external images as well.
+បើចង់បន្តគាំទ្ររូបពីគេហទំព័រខាងក្រៅ អាចកែ function ទាំងមូលដូចខាងក្រោម។
 ```js
     static copyImage(imgEle, width, height) {
         let image = new Image();
@@ -107,9 +110,9 @@ Or you can change the entire function to still work for external images as well.
         };
     }
 ```
-#### 2. Add null-check for the blob
-Even with the fix above, it's good practice to guard against `toBlob()`
-returning null:
+#### 2. ពិនិត្យ Blob មុនប្រើ
+ទោះដក `crossOrigin` ហើយ ក៏គួរតែពិនិត្យករណី `toBlob()`
+ផ្ដល់ `null` មកវិញ៖
 
 ```js
 // BEFORE:
@@ -128,18 +131,18 @@ canvas.toBlob((blob) => {
     ...
 });
 ```
-I also replaced `image.width`/`image.height` with `image.naturalWidth`/
-`image.naturalHeight` for more reliable canvas sizing, and cleaned up an
-unnecessary `__awaiter` wrapper around the `toBlob` callback.
-### Verdict
+ខ្ញុំក៏ប្ដូរ `image.width`/`image.height` ទៅ `image.naturalWidth`/
+`image.naturalHeight` ដើម្បីកំណត់ទំហំ canvas ឱ្យត្រឹមត្រូវជាងមុន និងដក
+`__awaiter` wrapper ដែលមិនចាំបាច់ជុំវិញ `toBlob` callback។
+### លទ្ធផល
 
-**The plugin didn't break — Obsidian did.** If you hit this issue, edit your
-`.obsidian/plugins/obsidian-image-toolkit/main.js`, find `copyImage`, remove
-the `crossOrigin` line, add a null-check for the blob, and save. Restart
-Obsidian and copying will work again.
+ក្រោយកែ ខ្ញុំអាច copy រូបបានវិញ។ បើអ្នកជួបបញ្ហាដូចគ្នា សាកបើក
+`.obsidian/plugins/obsidian-image-toolkit/main.js` រក `copyImage` ដកបន្ទាត់
+`crossOrigin` និងបន្ថែមការពិនិត្យ Blob មុនប្រើ។ រួច save ហើយ restart
+Obsidian។
 
-#### Testing
-Now, It worked as usual.
+#### សាកល្បង
+ប៊ូតុង copy ដំណើរការវិញ។
 ![](/assets/img/images/image-toolkit3.webp)
-This is my clipboard `wl-copy` after copying an image:
+នេះជា output ពី `wl-copy` ក្រោយខ្ញុំចម្លងរូប៖
 ![](/assets/img/images/image-toolkit4.webp)
