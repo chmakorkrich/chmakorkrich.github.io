@@ -1,39 +1,35 @@
-# Chirpy Starter
+# chmakorkrich.github.io
 
-[![Gem Version](https://img.shields.io/gem/v/jekyll-theme-chirpy)][gem]&nbsp;
-[![GitHub license](https://img.shields.io/github/license/cotes2020/chirpy-starter.svg?color=blue)][mit]
+The source for [chmakorkrich.github.io](https://chmakorkrich.github.io), Yun Mony’s offensive-security blog and research notes.
 
-A minimal, ready-to-use template for creating a blog with the [**Chirpy**][chirpy] Jekyll theme. Get up and running in minutes with all critical files pre-configured.
+The site is generated with [Hexo](https://hexo.io/) and the [Butterfly](https://butterfly.js.org/en/) theme, then deployed to GitHub Pages with GitHub Actions.
 
-## Why This Starter Exists
+## Local development
 
-When installing Chirpy through [RubyGems.org][gem], Jekyll can only read a subset of theme files (`_data`, `_layouts`, `_includes`, `_sass`, `assets`) and limited `_config.yml` options from the gem. As a result, users cannot enjoy the full out-of-the-box experience that Chirpy offers.
-
-To unlock all features, the following files must be present in your Jekyll site:
-
-```shell
-.
-├── _config.yml
-├── _plugins
-├── _tabs
-└── index.html
+```bash
+npm install
+npm run server
 ```
 
-This starter bundles those files from the latest **Chirpy** release along with a [CD][CD] workflow, so you can start writing immediately.
+Open <http://localhost:4000>.
 
-## Usage
+## Build and validate
 
-Check out the [theme's docs](https://github.com/cotes2020/jekyll-theme-chirpy/wiki).
+```bash
+npm test
+```
 
-## Contributing
+Generated files are written to `public/`. The validation step checks the main routes and local links before deployment.
 
-This repository is automatically updated with new releases from the theme repository. If you encounter any issues or want to contribute to its improvement, please visit the [theme repository][chirpy] to provide feedback.
+## Content
 
-## License
+- Articles: `source/_posts/`
+- Images: `source/assets/img/`
+- Theme overrides: `_config.butterfly.yml`
+- Custom styles: `source/css/custom.css`
 
-This work is published under [MIT][mit] License.
+Existing articles retain their `/posts/:slug/` URLs.
 
-[gem]: https://rubygems.org/gems/jekyll-theme-chirpy
-[chirpy]: https://github.com/cotes2020/jekyll-theme-chirpy/
-[CD]: https://en.wikipedia.org/wiki/Continuous_deployment
-[mit]: https://github.com/cotes2020/chirpy-starter/blob/master/LICENSE
+## Authorized use
+
+The security material on this site is intended for authorized assessments, labs, education, and CTF environments.

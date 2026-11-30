@@ -1,19 +1,11 @@
-# Bundler cache
-.bundle
-vendor
-Gemfile.lock
-
-# Jekyll cache
-.jekyll-cache
-.jekyll-metadata
-_site
-
-# RubyGems
-*.gem
-
-# NPM dependencies
+# Hexo build output and dependencies
 node_modules
-package-lock.json
+public
+db.json
+.deploy_git
+.cache
+.hexo-render-cache.json
+.jekyll-cache
 
 # IDE configurations
 .idea
@@ -23,6 +15,5 @@ package-lock.json
 !.vscode/tasks.json
 
 # Misc
-_sass/vendors
-assets/js/dist
-vendor/bundle/
+.DS_Store
+npm-debug.log*
