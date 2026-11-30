@@ -6,7 +6,7 @@ comments: false
 top_img: linear-gradient(135deg, #0b1220 0%, #111827 52%, #0f766e 100%)
 ---
 
-Hey there! I’m **Yun Mony**, also known as **chmakorkrich**.
+Hey there! I’m **Mony**, also known as **chmakorkrich**.
 
 I’m a security researcher working in the government sector, a CTF player. I enjoy offensive security, minimalism, anime, playing video games and continually expanding my knowledge of web applications and adversarial techniques.
 

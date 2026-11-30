@@ -1,7 +1,7 @@
 ---
 title: "HTB: Artificial"
 date: 2025-07-06
-author: YUN Mony
+author: chmakorkrich
 lang: km
 categories: [Hackthebox]
 description: "Artificial ជា Linux machine កម្រិត Easy របស់ HTB។"

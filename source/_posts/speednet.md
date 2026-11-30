@@ -1,7 +1,7 @@
 ---
 title: "SpeedNet — HTB Web Challenge"
 date: 2026-08-02
-author: YUN Mony
+author: chmakorkrich
 lang: km
 categories:
   - [ctf]
