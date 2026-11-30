@@ -290,7 +290,7 @@ aside:
     category: true
   card_author:
     enable: true
-    description: Security researcher · CTF player · bug bounty hunter
+    description: offensive security learner · CTF player
     button:
       enable: true
       icon: fab fa-github
