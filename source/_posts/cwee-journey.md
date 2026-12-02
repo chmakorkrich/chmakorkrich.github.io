@@ -1,10 +1,10 @@
 ---
-title: "CWEE experience"
+title: "HTB CWEE experience"
 date: 2026-12-02
 author: YUN Mony
 lang: km
 categories: [Certifications]
-description: "បទពិសោធន៍រៀន ត្រៀមប្រឡង និងប្រឡងជាប់ HTB Certified Web Exploitation Expert (CWEE)"
+description: "បទពិសោធន៍ HTB Certified Web Exploitation Expert (CWEE)"
 tags:
   - CWEE
   - HackTheBox
@@ -16,7 +16,7 @@ cover: /assets/img/cover/HTB-CWEE.png
 
 ## Killed another boss
 
-ខ្ញុំប្រឡង **HTB Certified Web Exploitation Expert (CWEE)** នៅថ្ងៃទី **៣ ខែវិច្ឆិកា ឆ្នាំ ២០២៦** ខ្ញុំទទួលបានលទ្ធផលប្រឡងជាប់ ជាមួយពិន្ទុ **100/100**។ នេះជាអារម្មណ៍ដ៏ពិសេសមួយសម្រាប់ខ្ញុំ ព្រោះនៅចុងអត្ថបទ CPTS របស់ខ្ញុំ ខ្ញុំធ្លាប់សរសេរថា៖
+ខ្ញុំទទួលបានលទ្ធផលប្រលង **HTB Certified Web Exploitation Expert (CWEE)** ជាប់នៅថ្ងៃទី **៣ ខែវិច្ឆិកា ឆ្នាំ ២០២៦** ជាមួយពិន្ទុ **100/100**។ នេះជាអារម្មណ៍ដ៏ពិសេសមួយសម្រាប់ខ្ញុំ ព្រោះនៅចុងអត្ថបទ CPTS របស់ខ្ញុំ ខ្ញុំធ្លាប់សរសេរថា៖
 
 > គោលដៅបន្ទាប់របស់ខ្ញុំគឺ Certified Web Exploitation Expert xD។
 
