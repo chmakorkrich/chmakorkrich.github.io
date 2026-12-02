@@ -1,7 +1,7 @@
 ---
 title: "HTB: Fluffy"
 date: 2025-06-01
-author: YUN Mony
+author: chmakorkrich
 lang: km
 categories: [Hackthebox]
 description: "Fluffy ជា Windows machine កម្រិត Easy។"

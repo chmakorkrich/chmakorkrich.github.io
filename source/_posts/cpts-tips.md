@@ -1,7 +1,7 @@
 ---
 title: "CPTS - How i prepare and win it."
 date: 2026-04-05
-author: YUN Mony
+author: chmakorkrich
 lang: km
 categories: [Certifications]
 description: "អ្វីដែលខ្ញុំបានធ្វើពេលត្រៀមប្រឡង CPTS រួមទាំងការហាត់ធ្វើ labs និងសរសេររបាយការណ៍។"
