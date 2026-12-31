@@ -1,0 +1,36 @@
+---
+// The end of every page: he has seen enough and walks out, leaving mud behind. Leads to his own page.
+import { splasher } from '../meow/blob.js';
+const { rnd, blob } = splasher(5);
+const INK = '#111214', FUR = '#d6cbb8', PATCH = '#2a2b2f';
+// Paw prints, left and right in turn, fresher the closer they are to him
+const prints = Array.from({ length: 9 }, (_, i) => ({ x: 34 + i * 55, y: 262 - Math.sin(i / 2.1) * 30 + (i % 2 ? -21 : 21), r: 80 + Math.cos(i / 2.1) * -14 + rnd(-7, 7), o: 0.25 + i * 0.075 }));
+const BACK = 'M800 70C720 58 640 66 604 116C584 146 586 184 598 214C604 234 596 254 584 276C576 290 566 296 556 302C544 312 550 326 566 326H622C634 326 638 316 640 304C644 280 660 262 684 250C700 262 706 284 704 302C690 306 688 326 704 326H800Z';
+const TAIL = 'M640 118C590 116 556 100 552 66C548 34 574 22 566 -14';
+const mud = [[590, 300, 30], [612, 236, 20], [690, 316, 34], [642, 268, 18], [770, 250, 40], [660, 120, 14]].map(([x, y, r]) => blob(x, y, r)).join('') + Array.from({ length: 16 }, () => blob(rnd(600, 780), rnd(90, 300), rnd(2, 6))).join('');
+const spots = [[560, 60, 13], [600, 112, 12], [566, 8, 10]].map(([x, y, r]) => blob(x, y, r)).join('');
+---
+<a class="leaving" href="/meow/" aria-label="ឆ្មាកក្រិច">
+  <svg viewBox="0 -60 760 400" aria-hidden="true">
+    <defs>
+      <clipPath id="leave-back"><path d={BACK} /></clipPath>
+      <mask id="leave-tail" maskUnits="userSpaceOnUse" x="480" y="-60" width="240" height="240"><path d={TAIL} fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" /></mask>
+      <g id="leave-print"><path d="M32 30C42 30 52 41 50 50C48 58 40 56 32 56S16 58 14 50C12 41 22 30 32 30Z" /><ellipse cx="11" cy="28" rx="6" ry="9" transform="rotate(-24 11 28)" /><ellipse cx="24" cy="15" rx="6.500" ry="10" transform="rotate(-8 24 15)" /><ellipse cx="40" cy="15" rx="6.500" ry="10" transform="rotate(8 40 15)" /><ellipse cx="53" cy="28" rx="6" ry="9" transform="rotate(24 53 28)" /></g>
+    </defs>
+    <g fill="#5a3f25">{prints.map((p) => <use href="#leave-print" opacity={p.o.toFixed(2)} transform={`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${p.r.toFixed(1)}) scale(.68) translate(-32 -34)`} />)}</g>
+    <g class="him" stroke-linejoin="round" stroke-linecap="round">
+      <g class="sway">
+        <path d={TAIL} fill="none" stroke="#fff" stroke-width="76" />
+        <path d={TAIL} fill="none" stroke={INK} stroke-width="54" />
+        <path d={TAIL} fill="none" stroke={FUR} stroke-width="34" />
+        <g mask="url(#leave-tail)"><path d="M520 -50H620V26L566 40L520 22Z" fill={PATCH} /><path d={spots} fill="#6f5236" /></g>
+      </g>
+      <path d={BACK} fill="#fff" stroke="#fff" stroke-width="36" />
+      <g class="sway"><path d={TAIL} fill="none" stroke={INK} stroke-width="54" /><path d={TAIL} fill="none" stroke={FUR} stroke-width="34" /><g mask="url(#leave-tail)"><path d="M520 -50H620V26L566 40L520 22Z" fill={PATCH} /><path d={spots} fill="#6f5236" /></g></g>
+      <path d={BACK} fill={FUR} stroke={INK} stroke-width="11" />
+      <g clip-path="url(#leave-back)"><path d="M690 40C660 100 680 170 740 180C770 184 790 170 800 160V40Z" fill={PATCH} /><path d={mud} fill="#6f5236" fill-opacity=".9" /></g>
+      <path d={BACK} fill="none" stroke={INK} stroke-width="11" />
+      <path d="M684 250C672 238 662 220 660 200M572 325V311M590 325V311M716 325V311" fill="none" stroke={INK} stroke-width="8" />
+    </g>
+  </svg>
+</a>

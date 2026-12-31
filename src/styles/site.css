@@ -171,7 +171,6 @@ footer { padding-block: var(--gap) 40px; }
 .foot { display: grid; grid-template-columns: 1fr minmax(0, 40ch); gap: 0 40px; }
 .foot h2 { grid-column: 1 / -1; }
 .foot { position: relative; isolation: isolate; overflow: hidden; min-height: 380px; grid-template-columns: minmax(0, 40ch); align-content: start; }
-.foot::before { content: ''; position: absolute; z-index: -1; right: 0; bottom: -14px; width: min(700px, 62%); aspect-ratio: 1500 / 922; background: var(--black); -webkit-mask: url(../assets/khmer/bayon.webp) 100% 100% / cover; mask: url(../assets/khmer/bayon.webp) 100% 100% / cover; }
 .foot p { align-self: start; margin-top: 14px; }
 .foot .contact { margin-bottom: 0; }
 .foot p { align-self: end; font-size: 15px; max-width: 62ch; }
@@ -338,10 +337,6 @@ mark { background: var(--accent); color: var(--on); }
 .certs .night::before, .certs .blue::before, .title-panel::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--flower); -webkit-mask: url(../assets/khmer/chan.svg) 100% 0 / 72px, linear-gradient(to left, #000 10%, #0003 75%); -webkit-mask-composite: source-in; mask: url(../assets/khmer/chan.svg) 100% 0 / 72px, linear-gradient(to left, #000 10%, #0003 75%); mask-composite: intersect; }
 .night { --flower: #2b2e33; }
 .blue { --flower: var(--petal); }
-@media (max-width: 800px) { .foot { padding-bottom: 66vw; } .foot::before { width: 100%; bottom: 0; -webkit-mask: url(../assets/khmer/bayon.webp) 100% 100% / cover, linear-gradient(#0000, #000 34%); -webkit-mask-composite: source-in; mask: url(../assets/khmer/bayon.webp) 100% 100% / cover, linear-gradient(#0000, #000 34%); mask-composite: intersect; } }
-.paw { width: 44px; height: 44px; margin: 22px 0 0 -8px; padding: 8px; rotate: -14deg; }
-.paw svg { display: block; fill: #5a3f25; opacity: .8; }
-.blue .paw:hover { background: none; } .paw:hover svg { opacity: 1; scale: 1.15; }
 
 /* the name as a sticker, on a woven mat */
 .name-sticker { display: block; height: auto; max-width: none; }
@@ -409,7 +404,6 @@ mark { background: var(--accent); color: var(--on); }
 .share a, .share button { font: 600 16px/1.2 var(--body); padding: 10px 14px; border: 3px solid var(--ink); background: none; color: var(--ink); text-decoration: none; cursor: pointer; }
 .share a:hover, .share button:hover { background: var(--accent); color: var(--on); }
 
-@media (min-width: 801px) and (max-width: 1100px) { .foot::before { width: 44%; } }
 
 /* certificates with their real logos */
 .logo { display: grid; place-items: center; width: min(100%, 196px); aspect-ratio: 1; background: #fff; border: 5px solid #111214; outline: 8px solid #fff; border-radius: 30px; padding: 16px; margin: 8px; filter: drop-shadow(0 2px 1px #0006) drop-shadow(0 9px 10px #0007); transition: translate .2s; }
@@ -463,3 +457,13 @@ mark { background: var(--accent); color: var(--on); }
 @media (max-width: 680px) { .page-title.peeking { padding-right: 0; padding-bottom: 14px; } .page-title.peeking p { padding-right: 132px; padding-bottom: 4px; } .peek { right: 0; width: 118px; } }
 @media (max-width: 760px) { .logo { width: 84%; border-width: 4px; outline-width: 6px; border-radius: 22px; padding: 12px; } }
 @media (prefers-reduced-motion: reduce) { .peek svg { transition: none; } }
+
+/* footer: he walks out of the page */
+.leaving { position: absolute; right: 0; bottom: 0; width: min(650px, 56%); text-decoration: none; pointer-events: none; } .him { pointer-events: auto; cursor: pointer; }
+.blue .leaving:hover { background: none; }
+.leaving svg { display: block; width: 100%; height: auto; }
+.him { transition: transform .5s cubic-bezier(.3, 0, .3, 1); } .leaving:hover .him { transform: translateX(46px); }
+.sway { transform-origin: 640px 118px; animation: sway 3.4s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(7deg); } }
+@media (max-width: 800px) { .foot { padding-bottom: calc(52vw + 12px); } .leaving { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .sway { animation: none; } .him { transition: none; } }

@@ -1,10 +1,9 @@
-"""Makes the Angkor Wat layer behind the avatar and the Bayon face in the footer.
+"""Makes the Angkor Wat layer behind the avatar.
 
-  uv run --no-project --with numpy --with opencv-python-headless python scripts/khmer-photos.py ANGKOR.jpg BAYON.jpg
+  uv run --no-project --with numpy --with opencv-python-headless python scripts/khmer-photos.py ANGKOR.jpg
 
-Sources, both CC0 on Wikimedia Commons (full size):
+Source, CC0 on Wikimedia Commons (full size):
   ANGKOR  "Façade Ouest de la Grande Pagode MET DP151650.jpg", Émile Gsell, 1866, The Met
-  BAYON   "Angkor Thom Bayon (9725019051).jpg" (1920 px wide)
 """
 import sys
 from pathlib import Path
@@ -56,22 +55,3 @@ M = np.float32([[SCALE, 0, CX - 596 * SCALE], [0, SCALE, TOP - 30 * SCALE]])
 put = lambda a: cv2.warpAffine(cv2.GaussianBlur(a.astype(np.float32), (0, 0), 0.8), M, (1280, 1280), flags=cv2.INTER_AREA)
 layer[..., 2], layer[..., 1] = put(shape) * 255, put(tone) * 255
 cv2.imwrite(str(out / "temple.webp"), layer.astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 90])
-
-# --- Bayon face as ink dots, stored as transparency. The dots thin out towards the text on the left ---
-g = cv2.cvtColor(cv2.imread(sys.argv[2]), cv2.COLOR_BGR2GRAY)[60:1240]
-h, w = g.shape
-g = cv2.createCLAHE(1.3, (3, 3)).apply(cv2.bilateralFilter(g, 15, 40, 15)).astype(np.float32)
-lo, hi = np.percentile(g, (4, 72))
-yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-ramp = np.clip(xx / (w * 0.34), 0, 1) ** 1.4
-dark = cv2.GaussianBlur(np.clip((hi - g) / (hi - lo), 0, 1) * ramp, (0, 0), 2.6)
-CELL, a = 12.0, np.pi / 4
-u, v = xx * np.cos(a) + yy * np.sin(a), -xx * np.sin(a) + yy * np.cos(a)
-u0, v0 = np.round(u / CELL) * CELL, np.round(v / CELL) * CELL
-cx, cy = u0 * np.cos(a) - v0 * np.sin(a), u0 * np.sin(a) + v0 * np.cos(a)
-d = cv2.remap(dark.astype(np.float32), cx.astype(np.float32), cy.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-ink = np.clip(CELL * 0.74 * np.power(np.clip(d - 0.05, 0, 1), 0.8) - np.hypot(xx - cx, yy - cy) + 0.5, 0, 1)
-ink = cv2.resize(ink, (1500, round(1500 * h / w)), interpolation=cv2.INTER_AREA)
-alpha = (np.round(ink * 5) * 51).astype(np.uint8)
-z = np.zeros_like(alpha)
-cv2.imwrite(str(out / "bayon.webp"), np.dstack([z, z, z, alpha]), [cv2.IMWRITE_WEBP_QUALITY, 101])
