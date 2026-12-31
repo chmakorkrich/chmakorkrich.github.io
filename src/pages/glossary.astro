@@ -13,16 +13,21 @@ const items = await Promise.all(entries.map(async (e) => ({ ...e, ...(await rend
   </nav>
   <div class="words">
     {items.map(({ id, data, Content }) => (
-      <section id={id}>
-        <header>
-          <h2>{data.term}</h2>
-          {data.full && <p>{data.full}</p>}
-        </header>
-        <div class="meaning" lang={langOf(data.short)}>
-          <p class="short">{data.short}</p>
-          <div class="prose"><Content /></div>
+      <section id={id} class="word">
+        <div class="flip">
+          <header class="front">
+            <h2>{data.term}</h2>
+            {data.full && <p>{data.full}</p>}
+            <button type="button" aria-label={`${data.term}: មើលន័យ`} lang="km" hidden>មើលន័យ</button>
+          </header>
+          <div class="meaning" lang={langOf(data.short)}>
+            <p class="what" lang="en">{data.term}</p>
+            <p class="short">{data.short}</p>
+            <div class="prose"><Content /></div>
+          </div>
         </div>
       </section>
     ))}
   </div>
 </Base>
+<script>import '../scripts/cards.js';</script>

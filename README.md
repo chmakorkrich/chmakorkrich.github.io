@@ -73,3 +73,7 @@ To host the download here, put the file in `public/files/` and set `link: /files
 ## Share pictures
 
 Every post gets its own picture for links on Facebook, Telegram and so on: its cover in dots, its title and the cat. `src/manga/share.js` makes them on every build, at `/share/<file name>.jpg`. There is nothing to do for a new post.
+
+## Certificate logos
+
+They are in `src/assets/certs/`: CWEE and CPTS are cut from your own certificates, CEH comes from EC-Council's logo guide, and CRTA uses CyberWarFare Labs' logo. Don't recolour, tilt or stretch them, and keep "v13" next to the CEH logo; EC-Council's rules ask for that.

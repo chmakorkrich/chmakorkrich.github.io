@@ -5,7 +5,6 @@ import '@fontsource/iosevka/latin-400.css';
 import '@fontsource/iosevka/latin-700.css';
 import '../styles/site.css';
 import { NAME, BOX } from '../meow/name.js';
-import Colours from '../components/Colours.astro';
 import Search from '../components/Search.astro';
 import { links, description as siteDescription } from '../site.js';
 
@@ -31,8 +30,8 @@ const nav = [['writing', 'Writing'], ['glossary', 'Glossary'], ['resources', 'Re
     <meta property="og:url" content={url} />
     <meta property="og:image" content={new URL(image, Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0e0f11" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fbf5e6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14110b" media="(prefers-color-scheme: dark)" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -63,7 +62,6 @@ const nav = [['writing', 'Writing'], ['glossary', 'Glossary'], ['resources', 'Re
       </div>
     </footer>
     <Search />
-    {import.meta.env.DEV && <Colours />}
     <script>
       // Something answers to its name
       let typed = '';

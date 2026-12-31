@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import { draw } from '../meow/cat.js';
+import { mud } from '../meow/mud.js';
 import MangaPage from '../components/MangaPage.astro';
 import { paginate } from '../manga/shapes.js';
 import { getPosts, postUrl, langOf, fmtDate, isoDate } from '../site.js';
@@ -9,7 +11,10 @@ const posts = await getPosts();
 const drawn = posts.slice(0, 18), older = posts.slice(18);
 ---
 <Base title="Writing" description={intro} page="writing">
-  <header class="page-title"><h1>Writing</h1><p>{intro}</p></header>
+  <header class="page-title peeking">
+    <h1>Writing</h1><p>{intro}</p>
+    <a class="peek" href="/meow/" aria-label="ឆ្មាកក្រិច"><svg viewBox="70 14 460 330" aria-hidden="true" set:html={draw({ tail: false, edge: 34 }) + mud(false)} /></a>
+  </header>
   <div class="page">
     {paginate(drawn).map((list, i) => <MangaPage posts={list} offset={i * 3} />)}
     {older.length > 0 && (

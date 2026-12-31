@@ -20,4 +20,4 @@ await png(svg('0 0 660 660', 1024, `<g transform="translate(0 6)">${draw()}${mud
 // The tab icon: only his head and the krama, no whiskers, so it still reads at 16 pixels
 const icon = draw({ tail: false, whiskers: false, edge: 34 });
 await png(svg('72 14 456 456', 96, icon)).toFile('public/favicon.png');
-await png(svg('40 -20 520 520', 180, `<rect x="40" y="-20" width="520" height="520" fill="#a4dded"/>${icon}`)).toFile('public/apple-touch-icon.png');
+await png(svg('40 -20 520 520', 180, `<rect x="40" y="-20" width="520" height="520" fill="#ecc565"/>${icon}`)).toFile('public/apple-touch-icon.png');

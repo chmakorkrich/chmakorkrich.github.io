@@ -7,7 +7,7 @@ import { draw } from '../meow/cat.js';
 import { mud } from '../meow/mud.js';
 import { NAME, BOX } from '../meow/name.js';
 
-const W = 1200, H = 630, INK = '#111214', BLUE = '#a4dded';
+const W = 1200, H = 630, INK = '#111214', STRAW = '#ecc565';
 const font = resolve('src/assets/fonts/Koulen.ttf');
 const svg = (body) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${body}</svg>`);
 const escape = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
@@ -53,8 +53,8 @@ async function headline(title, width, height, max) {
 
 export async function share(post, cover) {
   const { title, coverPosition } = post.data;
-  const blue = post.number % 2 === 0;
-  const [paper, dots] = blue ? [BLUE, INK] : [INK, '#ffffff'];
+  const straw = post.number % 2 === 0;
+  const [paper, dots] = straw ? [STRAW, INK] : [INK, '#ffffff'];
   const text = await headline(title, 740, 250, 180); // left of the cat
   const top = H - 46 - text.h, SLOPE = 54;
   const edge = Math.round(Math.min(top - 26 - (SLOPE * (44 + text.w)) / W, 400)); // where the white panel starts, at its left
