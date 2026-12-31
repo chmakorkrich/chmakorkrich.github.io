@@ -10,7 +10,7 @@ void main() { at = vec2(p.x, 1. - p.y); gl_Position = vec4(p * 2. - 1., 0., 1.);
 const FRAGMENT = `#version 300 es
 precision highp float;
 in vec2 at; out vec4 color;
-uniform sampler2D sky, figure;
+uniform sampler2D sky, figure, temple;
 uniform vec2 scale, offset, look;
 uniform float t, wind;
 
@@ -38,6 +38,10 @@ vec2 cloth(vec2 uv) {
 void main() {
   vec2 uv = offset + at * scale;
   vec3 c = clouds(uv + look * .014);
+  // Angkor on the horizon: tinted by the air, sinking into cloud at its feet
+  float a = texture(temple, uv + look * .004).r * (1. - smoothstep(.60, .775, uv.y));
+  a *= mix(1., .62, smoothstep(.55, .95, c.r));
+  c = mix(c, vec3(.09, .40, .52), a * .72);
   vec2 f = uv - look * .009;
   f.y += .0016 * sin(t * 1.3) * (1. - f.y) * wind; // breathing
   vec4 s = texture(figure, f - cloth(f));
@@ -73,7 +77,7 @@ async function start() {
   gl.enableVertexAttribArray(p);
   gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
 
-  const pictures = await Promise.all([image(canvas.dataset.sky), image(canvas.dataset.figure)]);
+  const pictures = await Promise.all([image(canvas.dataset.sky), image(canvas.dataset.figure), image(canvas.dataset.temple)]);
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
   pictures.forEach((picture, i) => {
     gl.activeTexture(gl.TEXTURE0 + i);
@@ -87,6 +91,7 @@ async function start() {
   });
   gl.uniform1i(u('sky'), 0);
   gl.uniform1i(u('figure'), 1);
+  gl.uniform1i(u('temple'), 2);
 
   const fit = () => {
     const w = canvas.clientWidth, h = canvas.clientHeight, d = Math.min(devicePixelRatio, 2);

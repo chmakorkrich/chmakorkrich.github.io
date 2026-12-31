@@ -1,0 +1,12 @@
+---
+// Angkor Wat and sugar palms against a halftone sun
+import { temple, palms, sun } from '../khmer/draw.js';
+const B = 330;
+const trees = palms([[96, B, 176], [152, B, 118], [212, B, 92], [1040, B, 104], [1096, B, 182], [1156, B, 128]]);
+---
+<svg class="skyline" viewBox="0 0 1240 336" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path d={sun(620, 168, 160)} fill="#fff" />
+  <g set:html={temple(620, B, '#111214', '#a4dded')} />
+  <path d={trees} fill="#111214" />
+  <path d={`M0 ${B - 2}H1240V340H0Z`} fill="#111214" />
+</svg>

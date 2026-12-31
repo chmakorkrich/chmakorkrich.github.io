@@ -2,7 +2,7 @@
 // One manga page: up to five posts, each in its own slanted panel.
 import { Image } from 'astro:assets';
 import { wide, tall, rays, lettering } from '../manga/shapes.js';
-import { postUrl, langOf, fmtDate, isoDate } from '../site.js';
+import { khmerNumber, postUrl, langOf, fmtDate, isoDate } from '../site.js';
 const { posts, tag: Tag = 'h2', labels = [], offset = 0 } = Astro.props;
 const w = wide(posts.length), t = tall(posts.length);
 const tones = ['night', 'blue', 'paper', 'paper', 'night'];
@@ -21,7 +21,7 @@ const size = (title, p, share) => lettering(title, p.room[0], p.room[1] * share,
           <span class="dots" style={`--art:url(/art/${post.id}.webp)`}></span>
           {cover && <Image class="colour" src={cover} alt="" width={900} height={600} fit="cover" position={coverPosition} />}
           {a.wide && <svg class="rays" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true"><path d={rays(post.id, 1200, 600)} /></svg>}
-          <span class="cap">{labels[i] ?? `Chapter ${post.number}`}</span>
+          <span class="cap" lang="km">{labels[i] ?? `ជំពូក ${khmerNumber(post.number)}`}</span>
           <span class="say">
             <Tag class="shout" lang={langOf(title)}>{title}</Tag>
             {a.wide && <span class="sum" lang={langOf(description)}>{description}</span>}

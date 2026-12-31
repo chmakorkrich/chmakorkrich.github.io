@@ -32,6 +32,8 @@ export const results = [
 
 /** Khmer needs taller lines, so any text containing Khmer script is marked as such. */
 export const langOf = (text = '') => (/[\u1780-\u17FF]/.test(text) ? 'km' : 'en');
+/** 12 becomes ១២ */
+export const khmerNumber = (n) => String(n).replace(/\d/g, (d) => '០១២៣៤៥៦៧៨៩'[d]);
 export const postUrl = (post) => `/posts/${post.id}/`;
 export const isoDate = (d) => d.toISOString().slice(0, 10);
 export const fmtDate = (d, month = 'long') =>

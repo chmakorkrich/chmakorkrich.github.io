@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import avatar from '../assets/avatar.jpg';
 import figure from '../assets/hero/figure.webp';
 import sky from '../assets/hero/sky.webp';
+import temple from '../assets/khmer/temple.webp';
 import MangaPage from '../components/MangaPage.astro';
 import Results from '../components/Results.astro';
 import { certs, getPosts, getResources, langOf } from '../site.js';
@@ -26,7 +27,7 @@ const [cwee, cpts, ...others] = certs;
       <div class="hero-art">
         <div>
           <Image src={avatar} alt="" width={1000} loading="eager" fetchpriority="high" />
-          <canvas id="alive" data-figure={figure.src} data-sky={sky.src} aria-hidden="true"></canvas>
+          <canvas id="alive" data-figure={figure.src} data-sky={sky.src} data-temple={temple.src} aria-hidden="true"></canvas>
           <svg viewBox="40 24 236 190" aria-hidden="true">
             <path d="M52 92C56 44 116 26 170 34C232 40 270 70 262 114C258 136 240 150 226 158L268 206L188 172C112 184 48 146 52 92Z" fill="#fff" stroke="#111214" stroke-width="7" stroke-linejoin="round" />
             <text x="157" y="122" text-anchor="middle" font-size="56" fill="#111214" lang="km">សួស្ដី</text>

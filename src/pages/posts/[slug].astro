@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import MangaPage from '../../components/MangaPage.astro';
 import Terms from '../../components/Terms.astro';
 import { rays, lettering } from '../../manga/shapes.js';
-import { getPosts, fmtDate, isoDate, langOf } from '../../site.js';
+import { khmerNumber, getPosts, fmtDate, isoDate, langOf } from '../../site.js';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -17,7 +17,7 @@ const { title, date, category, cover, coverPosition, description, tags } = post.
 const { Content, headings } = await render(post);
 const toc = headings.filter((h) => h.depth <= 3);
 const og = cover && (await getImage({ src: cover, width: 1200, height: 630, fit: 'cover', position: coverPosition, format: 'jpg' })).src;
-const around = [newer && [newer, 'Next chapter'], older && [older, 'Previous chapter']].filter(Boolean);
+const around = [newer && [newer, 'ជំពូកបន្ទាប់'], older && [older, 'ជំពូកមុន']].filter(Boolean);
 const size = lettering(title, 84, 32, 15);
 const sizeTall = lettering(title, 86, 60, 24);
 ---
@@ -26,7 +26,7 @@ const sizeTall = lettering(title, 86, 60, 24);
     <div class="in">
       <span class="dots"></span>
       <svg class="rays" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true"><path d={rays(post.id, 1200, 600, 150)} /></svg>
-      <span class="cap">Chapter {post.number}</span>
+      <span class="cap" lang="km">ជំពូក {khmerNumber(post.number)}</span>
       <h1 class="shout" lang={langOf(title)}>{title}</h1>
     </div>
   </header>

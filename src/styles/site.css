@@ -166,6 +166,9 @@ footer { padding-block: var(--gap) 40px; }
 .contact a { display: inline-block; padding-block: 6px; }
 .foot { display: grid; grid-template-columns: 1fr minmax(0, 40ch); gap: 0 40px; }
 .foot h2 { grid-column: 1 / -1; }
+.foot { padding-bottom: 0; position: relative; overflow: hidden; }
+.skyline { grid-column: 1 / -1; display: block; width: calc(100% + 2 * var(--pad)); max-width: none; margin: -40px calc(-1 * var(--pad)) 0; height: clamp(210px, 27vw, 336px); }
+.foot > :not(.skyline) { position: relative; z-index: 1; }
 .foot .contact { margin-bottom: 0; }
 .foot p { align-self: end; font-size: 15px; max-width: 62ch; }
 
@@ -324,3 +327,16 @@ mark { background: var(--blue); color: var(--black); }
   .caption { margin-top: -36px; max-width: 94%; padding: 14px 18px; }
   .page-title p { padding-bottom: 0; }
 }
+
+/* Khmer motifs: lotus petal border and temple flower */
+.page-title::after, .prose hr, .title-panel::after { content: ''; display: block; height: 42px; background: currentColor; -webkit-mask: url(../assets/khmer/lotus.svg) 0 0 / 40px 42px round no-repeat; mask: url(../assets/khmer/lotus.svg) 0 0 / 40px 42px round no-repeat; }
+.page-title::after { flex: 0 0 100%; margin-top: 18px; }
+.prose hr { border: 0; color: var(--ink); width: 200px; margin-inline: auto; }
+.title-panel { padding-bottom: 0; }
+.title-panel::after { margin: calc(var(--pad) - 10px) calc(-1 * var(--pad)) 0; }
+.certs .night, .certs .blue, .title-panel { position: relative; isolation: isolate; }
+.certs .night::before, .certs .blue::before, .title-panel::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--flower); -webkit-mask: url(../assets/khmer/chan.svg) 100% 0 / 72px, linear-gradient(to left, #000 10%, #0003 75%); -webkit-mask-composite: source-in; mask: url(../assets/khmer/chan.svg) 100% 0 / 72px, linear-gradient(to left, #000 10%, #0003 75%); mask-composite: intersect; }
+.night { --flower: #2b2e33; }
+.blue { --flower: #84c8dd; }
+.cap:lang(km) { line-height: 1.75; }
+@media (max-width: 800px) { .skyline { margin-top: 14px; } }
