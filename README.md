@@ -68,3 +68,8 @@ To host the download here, put the file in `public/files/` and set `link: /files
 - The cat is drawn in `src/meow/cat.js`, the mat in `src/meow/mat.js`. His page is `/meow/`; typing `meow` on any page opens it.
 - `node scripts/cat-pictures.mjs` makes the tab icon, and profile pictures in `pictures/`, which stays on your computer.
 - `scripts/khmer-name.py` turns the name into outlines from the Koulen font.
+- The "not found" page is `src/pages/404.astro`.
+
+## Share pictures
+
+Every post gets its own picture for links on Facebook, Telegram and so on: its cover in dots, its title and the cat. `src/manga/share.js` makes them on every build, at `/share/<file name>.jpg`. There is nothing to do for a new post.

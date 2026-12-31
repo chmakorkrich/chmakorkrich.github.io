@@ -355,3 +355,19 @@ mark { background: var(--blue); color: var(--black); }
 .who span { font: 500 16px/1 var(--mono); text-transform: none; color: var(--blue); margin-left: 8px; }
 .hero .actions { margin: 0; } .hero .plain { background: #fff; }
 @media (max-width: 680px) { .hero-text { padding-top: 18px; } .hero h1 .name-sticker { width: calc(100% + 16px); margin-left: -8px; } .brand svg { width: 112px; } .hero .button { padding-inline: 15px; } }
+
+/* a softer first load: a blurred thumbnail and a plain straw colour until the real things arrive */
+.hero-art > div { background: var(--blur) 46% 60% / cover; }
+.hero, .lost { background: radial-gradient(circle at 62% 38%, #c9a465, #6f5630 90%); }
+
+/* not found */
+.lost { position: relative; padding: 0; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: min(620px, 74svh); }
+.lost-text { position: relative; padding: var(--pad); padding-right: 0; display: grid; gap: 20px; color-scheme: light; color: var(--ink); }
+.lost .name-sticker { width: min(100%, 440px); margin-left: -8px; rotate: -3deg; filter: drop-shadow(0 2px 1px #0006) drop-shadow(0 8px 9px #0007); }
+.lost h1 { font-size: clamp(30px, 3.2vw, 42px); }
+.lost .actions { margin: 0; } .lost .plain { background: #fff; }
+.lost-cat { position: relative; justify-self: center; width: min(88%, 480px); margin-block: 24px; rotate: 5deg; filter: drop-shadow(0 2px 1px #0006) drop-shadow(0 12px 14px #0007); transition: rotate .2s; }
+.lost-cat:hover { background: none; rotate: 1deg; }
+.lost-cat svg { display: block; width: 100%; overflow: visible; }
+.lost-cat .pupil { transition: transform .12s ease-out; }
+@media (max-width: 680px) { .lost { grid-template-columns: 1fr; } .lost-text { padding-right: var(--pad); } .lost-cat { width: 66%; margin: 0 0 26px; } .lost .name-sticker { width: 78%; } }

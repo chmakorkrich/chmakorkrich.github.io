@@ -1,8 +1,8 @@
 ---
 // The name as a die-cut sticker. `mud` splashes it, `id` keeps its parts apart from another one on the page.
 import { NAME, BOX } from '../meow/name.js';
-const { id, mud = false, edge = 30, label = 'ឆ្មាកក្រិច' } = Astro.props;
-const [x0, y0, x1, y1] = BOX, m = edge / 2 + 3, w = x1 - x0, h = y1 - y0;
+const { id, mud = false, edge = 30, label = 'ឆ្មាកក្រិច', lang = 'km', path = NAME, box = BOX, claws = false } = Astro.props;
+const [x0, y0, x1, y1] = box, m = edge / 2 + 3, w = x1 - x0, h = y1 - y0;
 let seed = 11;
 const rnd = (a: number, b: number) => { seed = (seed * 16807) % 2147483647; return a + (seed / 2147483647) * (b - a); };
 const blob = (x: number, y: number, r: number) => {
@@ -10,20 +10,23 @@ const blob = (x: number, y: number, r: number) => {
   const mid = (a: number[], b: number[]) => `${((a[0] + b[0]) / 2).toFixed(1)} ${((a[1] + b[1]) / 2).toFixed(1)}`;
   return `M${mid(p[n - 1], p[0])}` + p.map((c, i) => `Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${mid(c, p[(i + 1) % n])}`).join('') + 'Z';
 };
+// Three scratches, thin at both ends
+const claw = [0, 1, 2].map((i) => { const x = x0 + w * (0.8 + i * 0.085), y = y0 + h * (-0.03 + i * 0.05), l = h * 0.92, s = -w * 0.2; return `M${x} ${y}Q${x + s * 0.45 + 13} ${y + l * 0.5} ${x + s} ${y + l}Q${x + s * 0.45 - 3} ${y + l * 0.45} ${x} ${y}Z`; }).join('');
 const soft = mud ? Array.from({ length: 9 }, () => blob(rnd(x0, x1), rnd(y0 + h * 0.35, y1), rnd(14, 34))).join('') : '';
 const dark = mud ? Array.from({ length: 8 }, (_, i) => blob(x0 + (i + rnd(0.1, 0.9)) * (w / 8), rnd(y0 + h * 0.66, y1), rnd(12, 30))).join('') + Array.from({ length: 34 }, () => blob(rnd(x0, x1), rnd(y0, y1), rnd(1.2, 4.5))).join('') : '';
 ---
-<svg class="name-sticker" viewBox={[x0 - m, y0 - m, w + m * 2, h + m * 2].map((v) => v.toFixed(1)).join(' ')} role="img" aria-label={label} lang="km">
+<svg class="name-sticker" viewBox={[x0 - m, y0 - m, w + m * 2, h + m * 2].map((v) => v.toFixed(1)).join(' ')} role="img" aria-label={label} lang={lang}>
   <defs>
     <linearGradient id={`${id}-foil`} class="foil" gradientUnits="userSpaceOnUse" x1={x0} y1={y0} x2={x0 + w * 0.42} y2={y1} spreadMethod="reflect">
       <stop offset="0" stop-color="#fff" /><stop offset=".42" stop-color="#fff" /><stop offset=".56" stop-color="#d9dde0" /><stop offset=".64" stop-color="#eef0f1" /><stop offset=".74" stop-color="#fff" /><stop offset="1" stop-color="#fff" />
     </linearGradient>
-    <clipPath id={`${id}-cut`}><path d={NAME} /></clipPath>
+    <clipPath id={`${id}-cut`}><path d={path} /></clipPath>
   </defs>
   <g stroke-linejoin="round">
-    <path d={NAME} fill="#fff" stroke="#fff" stroke-width={edge} />
-    <path d={NAME} fill="#111214" stroke="#111214" stroke-width={edge * 0.5} />
-    <path d={NAME} fill={`url(#${id}-foil)`} />
+    <path d={path} fill="#fff" stroke="#fff" stroke-width={edge} />
+    <path d={path} fill="#111214" stroke="#111214" stroke-width={edge * 0.5} />
+    <path d={path} fill={`url(#${id}-foil)`} />
   </g>
   {mud && <g clip-path={`url(#${id}-cut)`}><path d={soft} fill="#8a6a43" fill-opacity=".5" /><path d={dark} fill="#5a3f25" fill-opacity=".9" /></g>}
+  {claws && <path d={claw} fill="#111214" stroke="#fff" stroke-width="7" stroke-linejoin="round" paint-order="stroke" />}
 </svg>

@@ -1,12 +1,24 @@
 ---
 import Base from '../layouts/Base.astro';
+import NameSticker from '../components/NameSticker.astro';
+import { LOST, LOST_BOX } from '../meow/name.js';
+import { draw } from '../meow/cat.js';
+import { mud } from '../meow/mud.js';
 ---
 <Base title="This page isn’t here" noindex>
   <div class="page">
-    <section class="panel blue title-panel">
-      <h1>This page isn’t here</h1>
-      <p>The link may be old. Every post is listed on the writing page.</p>
-      <p class="actions"><a class="button" href="/writing/">All posts</a></p>
+    <section class="panel lost">
+      <canvas id="mat" aria-hidden="true"></canvas>
+      <div class="lost-text">
+        <NameSticker id="lost" path={LOST} box={LOST_BOX} label="404" lang="en" mud claws />
+        <div class="hero-tag">
+          <h1>This page isn’t here</h1>
+          <p>The link may be old. Or somebody scratched it.</p>
+        </div>
+        <p class="actions"><a class="button" href="/writing/">All posts</a><a class="button plain" href="/">Home</a></p>
+      </div>
+      <a class="lost-cat" href="/meow/" aria-label="The cat who did it"><svg viewBox="30 0 600 650" aria-hidden="true" set:html={draw() + mud()} /></a>
     </section>
   </div>
 </Base>
+<script>import '../scripts/lost.js';</script>

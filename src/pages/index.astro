@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { Image } from 'astro:assets';
+import sharp from 'sharp';
 import avatar from '../assets/avatar.jpg';
 import figure from '../assets/hero/figure.webp';
 import sky from '../assets/hero/sky.webp';
@@ -9,6 +10,8 @@ import NameSticker from '../components/NameSticker.astro';
 import MangaPage from '../components/MangaPage.astro';
 import Results from '../components/Results.astro';
 import { certs, getPosts, getResources, langOf } from '../site.js';
+// A thumbnail small enough to sit in the page itself, shown blurred until the real picture arrives
+const blur = `data:image/webp;base64,${(await sharp('src/assets/avatar.jpg').resize(36).webp({ quality: 45 }).toBuffer()).toString('base64')}`;
 const latest = (await getPosts()).slice(0, 3);
 const resources = (await getResources()).slice(0, 3);
 const [cwee, cpts, ...others] = certs;
@@ -30,7 +33,7 @@ const [cwee, cpts, ...others] = certs;
         </p>
       </div>
       <div class="hero-art">
-        <div>
+        <div style={`--blur:url(${blur})`}>
           <Image src={avatar} alt="" width={1000} loading="eager" fetchpriority="high" />
           <canvas id="alive" data-figure={figure.src} data-sky={sky.src} data-temple={temple.src} aria-hidden="true"></canvas>
           <svg viewBox="40 24 236 190" aria-hidden="true">

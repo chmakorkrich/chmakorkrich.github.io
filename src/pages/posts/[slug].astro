@@ -1,6 +1,5 @@
 ---
 import { render } from 'astro:content';
-import { getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import MangaPage from '../../components/MangaPage.astro';
 import Terms from '../../components/Terms.astro';
@@ -13,15 +12,14 @@ export async function getStaticPaths() {
 }
 
 const { post, newer, older } = Astro.props;
-const { title, date, category, cover, coverPosition, description, tags } = post.data;
+const { title, date, category, description, tags } = post.data;
 const { Content, headings } = await render(post);
 const toc = headings.filter((h) => h.depth <= 3);
-const og = cover && (await getImage({ src: cover, width: 1200, height: 630, fit: 'cover', position: coverPosition, format: 'jpg' })).src;
 const around = [newer && [newer, 'Next log'], older && [older, 'Previous log']].filter(Boolean);
 const size = lettering(title, 84, 32, 15);
 const sizeTall = lettering(title, 86, 60, 24);
 ---
-<Base title={title} description={description} image={og} type="article" page="posts">
+<Base title={title} description={description} image={`/share/${post.id}.jpg`} type="article" page="posts">
   <header class="splash night" style={`--art:url(/art/${post.id}.webp);--wf:${size.toFixed(2)}cqw;--tf:${sizeTall.toFixed(2)}cqw;view-transition-name:post-${post.id}`}>
     <div class="in">
       <span class="dots"></span>
