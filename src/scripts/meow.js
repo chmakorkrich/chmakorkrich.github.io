@@ -1,5 +1,9 @@
 import { weave } from '../meow/mat.js';
 import { SHAPES } from '../meow/cat.js';
+import meow1 from '../meow/sounds/meow-1.mp3?url';
+import meow2 from '../meow/sounds/meow-2.mp3?url';
+import meow3 from '../meow/sounds/meow-3.mp3?url';
+import grumpy from '../meow/sounds/grumpy.mp3?url';
 
 const $ = (s) => document.querySelector(s);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -80,7 +84,7 @@ async function clean() {
   pick('clean'); $('#flag').hidden = false;
   await pause(4200);
   $('#flag').hidden = true;
-  sticker.classList.add('shake'); meow(0.72);
+  sticker.classList.add('shake'); meow(true);
   await pause(calm ? 100 : 520);
   start(); splat(); pick('again');
   await pause(700);
@@ -101,24 +105,25 @@ function splat() {
   for (let i = 0; i < 34; i++) { const a = rnd(0, Math.PI * 2), d = rnd(0.35, 1.05) * Math.max(r.width, 300); bit('clod', x, y, Math.cos(a) * d, Math.sin(a) * d, rnd(280, 620), rnd(8, 46)); }
 }
 
-/* sound, made on the spot: a falling note through a mouth that opens and closes */
-let audio;
-function meow(rate = 1) {
+/* his voice: real cats. The files load at the first touch, so a visit costs nothing extra */
+const tracks = [meow1, meow2, meow3, grumpy];
+let audio, voices, turn = Math.floor(Math.random() * 3);
+function wake() {
   try {
-    audio ??= new AudioContext(); audio.resume();
-    const t = audio.currentTime + 0.01, len = rnd(0.5, 0.75) / rate, o = audio.createOscillator(), v = audio.createOscillator(), vg = audio.createGain(), g = audio.createGain();
-    const f = 560 * rate * rnd(0.92, 1.1);
-    o.type = 'sawtooth'; o.frequency.setValueAtTime(f * 0.8, t); o.frequency.linearRampToValueAtTime(f * 1.35, t + len * 0.28); o.frequency.exponentialRampToValueAtTime(f * 0.7, t + len);
-    v.frequency.value = 24; vg.gain.value = f * 0.025; v.connect(vg).connect(o.frequency);
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.16, t + 0.06); g.gain.setValueAtTime(0.16, t + len * 0.55); g.gain.exponentialRampToValueAtTime(0.0008, t + len);
-    for (const [a, b, c, q, lv] of [[420, 1050, 480, 5, 1], [1900, 1500, 900, 7, 0.7], [2900, 2700, 2300, 9, 0.3]]) {
-      const p = audio.createBiquadFilter(), l = audio.createGain();
-      p.type = 'bandpass'; p.Q.value = q; l.gain.value = lv * 2;
-      p.frequency.setValueAtTime(a, t); p.frequency.linearRampToValueAtTime(b, t + len * 0.35); p.frequency.linearRampToValueAtTime(c, t + len);
-      o.connect(p).connect(l).connect(g);
-    }
-    g.connect(audio.destination); o.start(t); v.start(t); o.stop(t + len + 0.05); v.stop(t + len + 0.05);
+    audio ??= new AudioContext();
+    if (audio.state !== 'running') audio.resume().catch(() => {});
+    voices ??= tracks.map((u) => fetch(u).then((r) => r.arrayBuffer()).then((b) => audio.decodeAudioData(b)).catch(() => null));
   } catch {}
+}
+async function meow(angry = false) {
+  wake();
+  if (!voices) return;
+  if (!angry) turn = (turn + 1) % 3;
+  const buffer = await voices[angry ? 3 : turn];
+  if (!buffer) return;
+  const s = audio.createBufferSource(), g = audio.createGain();
+  s.buffer = buffer; s.playbackRate.value = rnd(0.95, 1.06); g.gain.value = angry ? 0.4 : 0.55;
+  s.connect(g).connect(audio.destination); s.start();
 }
 
 /* hands */
@@ -126,6 +131,7 @@ const toCat = (e) => { const r = mud.getBoundingClientRect(); return [X0 + ((e.c
 const onCat = ([x, y]) => { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); const hit = shapes.some((s) => ctx.isPointInPath(s, x, y)); ctx.restore(); return hit; };
 let down = null, moved = 0;
 stage.addEventListener('pointerdown', (e) => {
+  wake();
   if (e.target.closest('a, button')) return;
   const p = toCat(e); down = onCat(p) ? 'cat' : 'mat'; moved = 0; last = null;
   if (down === 'cat') { e.preventDefault(); stage.setPointerCapture(e.pointerId); }
@@ -139,7 +145,7 @@ stage.addEventListener('pointermove', (e) => {
   moved += Math.abs(e.movementX) + Math.abs(e.movementY);
   if (moved > 6) { wash(...toCat(e)); if (Math.random() < 0.4) bit('soap', e.clientX, e.clientY, rnd(-50, 50), rnd(-90, -20), rnd(600, 1100), rnd(10, 26)); }
 });
-const up = () => { if (down === 'cat' && moved <= 6) { meow(); sticker.animate([{ scale: 1 }, { scale: '1.04 .95' }, { scale: 1 }], { duration: 260 }); } down = null; last = null; };
+const up = () => { wake(); if (down === 'cat' && moved <= 6) { meow(); sticker.animate([{ scale: 1 }, { scale: '1.04 .95' }, { scale: 1 }], { duration: 260 }); } down = null; last = null; };
 stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', () => { down = null; last = null; });
 
 let side = 1;

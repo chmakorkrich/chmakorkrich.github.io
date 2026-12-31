@@ -68,6 +68,7 @@ To host the download here, put the file in `public/files/` and set `link: /files
 - The cat is drawn in `src/meow/cat.js`, the mat in `src/meow/mat.js`. His page is `/meow/`; typing `meow` on any page opens it.
 - `node scripts/cat-pictures.mjs` makes the tab icon, and profile pictures in `pictures/`, which stays on your computer.
 - `scripts/khmer-name.py` turns the name into outlines from the Koulen font.
+- His voice is in `src/meow/sounds/`, cut from two free recordings on Wikimedia Commons: "NoTrip.ogg" by Heismark (public domain) and "Meow of a Siamese cat - freemaster2.wav" (CC0).
 - The "not found" page is `src/pages/404.astro`.
 
 ## Share pictures
