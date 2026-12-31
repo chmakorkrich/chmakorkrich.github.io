@@ -42,7 +42,7 @@ a:hover { background: var(--mark); }
 .wrap { width: min(1240px, 100% - clamp(28px, 6vw, 72px)); margin-inline: auto; }
 
 /* header */
-.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 24px; padding-block: 12px; }
+.top { position: relative; z-index: 3; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 24px; padding-block: 12px; }
 .top a { text-decoration: none; }
 .brand { font-size: 28px; line-height: 1.6; padding-inline: 4px; margin-left: -4px; }
 .top nav { display: flex; align-items: center; gap: 4px; margin-right: -12px; }
