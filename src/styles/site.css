@@ -328,15 +328,8 @@ mark { background: var(--blue); color: var(--black); }
   .page-title p { padding-bottom: 0; }
 }
 
-/* Khmer motifs: krama and temple flower */
-.page-title::after, .prose hr { content: ''; display: block; height: 40px; padding: 0 56px; border: 0; background: var(--ink);
-  -webkit-mask: url(../assets/khmer/krama-left.svg) 0 0 no-repeat border-box, url(../assets/khmer/krama-right.svg) 100% 0 no-repeat border-box, url(../assets/khmer/krama.svg) 0 0 / 16px 40px round no-repeat content-box;
-  mask: url(../assets/khmer/krama-left.svg) 0 0 no-repeat border-box, url(../assets/khmer/krama-right.svg) 100% 0 no-repeat border-box, url(../assets/khmer/krama.svg) 0 0 / 16px 40px round no-repeat content-box; }
-.page-title::after { flex: 0 0 100%; margin-top: 18px; }
-.prose hr { width: 224px; margin-inline: auto; }
-.title-panel::after { content: ''; display: block; height: 40px; background: currentColor; -webkit-mask: url(../assets/khmer/krama.svg) 0 0 / 16px 40px round no-repeat; mask: url(../assets/khmer/krama.svg) 0 0 / 16px 40px round no-repeat; }
-.title-panel { padding-bottom: 0; }
-.title-panel::after { margin: calc(var(--pad) - 10px) calc(-1 * var(--pad)) 0; }
+/* Khmer motif: temple flower */
+.prose hr { width: 168px; height: 40px; margin-inline: auto; border: 0; background: var(--ink); -webkit-mask: url(../assets/khmer/flower.svg) 0 0 / 56px 40px; mask: url(../assets/khmer/flower.svg) 0 0 / 56px 40px; }
 .certs .night, .certs .blue, .title-panel { position: relative; isolation: isolate; }
 .certs .night::before, .certs .blue::before, .title-panel::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--flower); -webkit-mask: url(../assets/khmer/chan.svg) 100% 0 / 72px, linear-gradient(to left, #000 10%, #0003 75%); -webkit-mask-composite: source-in; mask: url(../assets/khmer/chan.svg) 100% 0 / 72px, linear-gradient(to left, #000 10%, #0003 75%); mask-composite: intersect; }
 .night { --flower: #2b2e33; }
