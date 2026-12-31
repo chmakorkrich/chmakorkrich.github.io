@@ -2,9 +2,10 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import MangaPage from '../../components/MangaPage.astro';
+import Share from '../../components/Share.astro';
 import Terms from '../../components/Terms.astro';
 import { rays, lettering } from '../../manga/shapes.js';
-import { getPosts, fmtDate, isoDate, langOf } from '../../site.js';
+import { getPosts, fmtDate, isoDate, langOf, postUrl } from '../../site.js';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -44,6 +45,7 @@ const sizeTall = lettering(title, 86, 60, 24);
     <article class="prose" lang={langOf(post.body)}>
       <Terms><Content /></Terms>
       {tags.length > 0 && <p class="meta tags">{tags.map((tag) => <span>#{tag}</span>)}</p>}
+      <Share title={title} path={postUrl(post)} />
     </article>
   </div>
   {around.length > 0 && <MangaPage posts={around.map((a) => a[0])} labels={around.map((a) => a[1])} offset={1} />}

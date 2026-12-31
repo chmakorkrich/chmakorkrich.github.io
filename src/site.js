@@ -17,6 +17,14 @@ export const about = [
   'I write in Khmer and English, often both in the same post.',
 ];
 
+// The card on the About page, under the first line of `about`.
+export const profile = [
+  ['From', 'Cambodia'],
+  ['Likes', 'Offensive security, minimalism, anime and video games'],
+  ['Digging into', 'Web applications and adversarial techniques'],
+  ['Writes in', 'Khmer and English, often both in the same post'],
+];
+
 export const certs = [
   { short: 'CWEE', name: 'Certified Web Exploitation Expert', by: 'Hack The Box' },
   { short: 'CPTS', name: 'Certified Penetration Testing Specialist', by: 'Hack The Box' },

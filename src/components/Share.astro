@@ -1,0 +1,26 @@
+---
+// Plain links, so nothing from these sites loads on the page.
+const { title, path } = Astro.props;
+const url = new URL(path, Astro.site).href, u = encodeURIComponent(url), t = encodeURIComponent(title);
+const places = [
+  ['Facebook', `https://www.facebook.com/sharer/sharer.php?u=${u}`],
+  ['Telegram', `https://t.me/share/url?url=${u}&text=${t}`],
+  ['X', `https://x.com/intent/post?url=${u}&text=${t}`],
+  ['LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${u}`],
+];
+---
+<div class="share" lang="en">
+  <b>Share</b>
+  {places.map(([name, href]) => <a href={href} target="_blank" rel="noopener">{name}</a>)}
+  <button type="button" data-copy={url} hidden>Copy link</button>
+</div>
+<script>
+  const b = document.querySelector<HTMLButtonElement>('[data-copy]');
+  if (b && navigator.clipboard) {
+    b.hidden = false;
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy!); b.textContent = 'Copied'; } catch { b.textContent = 'Could not copy'; }
+      setTimeout(() => (b.textContent = 'Copy link'), 1800);
+    });
+  }
+</script>

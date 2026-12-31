@@ -1,0 +1,20 @@
+---
+// A die-cut sticker with one or two short lines on it
+const { shape = 'seal', big, small, fill = '#fff', ink = '#111214' } = Astro.props;
+const C = 110, TAU = Math.PI * 2;
+const ring = (n: number, at: (i: number) => number) => 'M' + Array.from({ length: n }, (_, i) => { const a = (i / n) * TAU - Math.PI / 2, q = at(i); return `${(C + Math.cos(a) * q).toFixed(1)} ${(C + Math.sin(a) * q).toFixed(1)}`; }).join('L') + 'Z';
+const shapes: Record<string, string> = {
+  seal: ring(144, (i) => 88 + 5 * Math.cos((i / 144) * TAU * 16)),
+  hex: ring(6, () => 98),
+  shield: 'M110 14C134 30 164 36 194 36C198 108 178 170 110 206C42 170 22 108 26 36C56 36 86 30 110 14Z',
+  ticket: 'M16 54H204V88A22 22 0 0 0 204 132V166H16V132A22 22 0 0 0 16 88Z',
+  burst: ring(36, (i) => (i % 2 ? 78 : 101 - (i % 3) * 3)),
+};
+const d = shapes[shape], size = Math.min(76, 330 / Math.max(3, big.length + 1.1));
+---
+<svg viewBox="0 0 220 220" aria-hidden="true">
+  <g stroke-linejoin="round"><path d={d} fill="#fff" stroke="#fff" stroke-width="26" /><path d={d} fill={fill} stroke="#111214" stroke-width="9" /></g>
+  {shape !== 'burst' && <path d={d} fill="none" stroke={ink} stroke-opacity=".45" stroke-width="2.500" transform="translate(110 110) scale(.86) translate(-110 -110)" />}
+  <text x="110" y={small ? 110 + size * 0.42 : 110 + size * 0.36} text-anchor="middle" font-size={size} fill={ink}>{big}</text>
+  {small && <text x="110" y={110 - size * 0.42} text-anchor="middle" font-size="21" fill={ink}>{small}</text>}
+</svg>

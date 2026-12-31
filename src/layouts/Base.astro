@@ -5,6 +5,7 @@ import '@fontsource/iosevka/latin-400.css';
 import '@fontsource/iosevka/latin-700.css';
 import '../styles/site.css';
 import { NAME, BOX } from '../meow/name.js';
+import Colours from '../components/Colours.astro';
 import Search from '../components/Search.astro';
 import { links, description as siteDescription } from '../site.js';
 
@@ -62,6 +63,7 @@ const nav = [['writing', 'Writing'], ['glossary', 'Glossary'], ['resources', 'Re
       </div>
     </footer>
     <Search />
+    {import.meta.env.DEV && <Colours />}
     <script>
       // Something answers to its name
       let typed = '';

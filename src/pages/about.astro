@@ -2,30 +2,47 @@
 import Base from '../layouts/Base.astro';
 import { Image } from 'astro:assets';
 import avatar from '../assets/avatar.jpg';
-import Results from '../components/Results.astro';
-import { about, certs } from '../site.js';
+import Badge from '../components/Badge.astro';
+import { NAME, BOX } from '../meow/name.js';
+import { langOf, about, profile, certs, results } from '../site.js';
+const looks = [
+  { shape: 'seal', fill: '#a4dded', r: -6 }, { shape: 'shield', fill: '#111214', ink: '#fff', r: 5 },
+  { shape: 'hex', fill: '#fff', r: -4 }, { shape: 'ticket', fill: '#c8202f', ink: '#fff', r: 6 },
+];
+const bursts = [{ fill: '#f0c86e', r: -7 }, { fill: '#fff', r: 5 }, { fill: '#a4dded', r: -4 }];
 ---
 <Base title="About" page="about">
   <div class="page">
-    <section class="panel about">
-      <div class="about-art"><Image src={avatar} alt="" width={1000} loading="eager" /></div>
-      <div class="about-text">
-        <h1>About</h1>
-        {about.map((p) => <p>{p}</p>)}
+    <div class="panel card">
+      <canvas id="mat" aria-hidden="true"></canvas>
+      <div class="card-top">
+        <figure class="photo">
+          <Image src={avatar} alt="" width={760} loading="eager" />
+          <figcaption>Yun Mony <svg viewBox={`${BOX[0]} ${BOX[1]} ${BOX[2] - BOX[0]} ${BOX[3] - BOX[1]}`} aria-hidden="true"><path d={NAME} fill="currentColor" /></svg></figcaption>
+        </figure>
+        <section class="sheet">
+          <h1>About</h1>
+          <p class="lead">{about[0]}</p>
+          <dl>{profile.map(([k, v]) => <div><dt>{k}</dt><dd lang={langOf(v)}>{v}</dd></div>)}</dl>
+        </section>
       </div>
-    </section>
-    <div class="pair">
-      <section class="panel">
+      <section class="stuck">
         <h2>Certifications</h2>
-        <ul class="cert-list">
-          {certs.map((c) => <li><b>{c.short}</b><div><strong>{c.name}</strong><span>{c.by}</span></div></li>)}
+        <ul class="stickers four" style="--n:4">
+          {certs.map((c, i) => <li style={`--r:${looks[i % 4].r}deg`}><Badge {...looks[i % 4]} big={c.short} /><div><strong>{c.name}</strong><span>{c.by}</span></div></li>)}
         </ul>
       </section>
-      <section class="panel">
+      <section class="stuck">
         <h2>Competitions</h2>
-        <Results />
+        <ul class="stickers three" style="--n:3">
+          {results.map((c, i) => <li style={`--r:${bursts[i % 3].r}deg`}><Badge shape="burst" {...bursts[i % 3]} big={String(c.place)} small="TOP" /><div><strong><span class="sr">Top {c.place}, </span>{c.event}</strong><span>{c.note}</span></div></li>)}
+        </ul>
         <p>I also took part in Advent of Cyber 2025 on TryHackMe and Cyber Apocalypse 2026 on Hack The Box.</p>
       </section>
     </div>
   </div>
 </Base>
+<script>
+  import { weave } from '../meow/mat.js';
+  weave(document.querySelector('#mat'));
+</script>
