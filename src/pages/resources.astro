@@ -1,11 +1,12 @@
 ---
 import { render } from 'astro:content';
 import { Image } from 'astro:assets';
-import { rays } from '../manga/shapes.js';
 import Base from '../layouts/Base.astro';
 import { getResources, langOf } from '../site.js';
 const intro = 'Things I make and share, for anyone who finds them useful.';
 const items = await Promise.all((await getResources()).map(async (r) => ({ ...r, ...(await render(r)) })));
+// Something without a picture shows its first code block instead
+const commands = (body = '') => (body.match(/```\w*\n([\s\S]*?)```/)?.[1] ?? '').trim().split('\n').filter(Boolean);
 const action = (link) => (link.startsWith('/') ? 'Download' : /github\.com/.test(link) ? 'Get it on GitHub' : 'Open');
 ---
 <Base title="Resources" description={intro} page="resources">
@@ -14,18 +15,13 @@ const action = (link) => (link.startsWith('/') ? 'Download' : /github\.com/.test
       <h1>Resources</h1>
       <p class="lead">{intro}</p>
     </section>
-    {items.map(({ id, data, body, Content }, i) => (
+    {items.map(({ id, data, body, Content }) => (
       <article id={id} class="panel resource">
-        <div class="shelf">
-          <a class:list={['book', ['b-straw', 'b-red', 'b-ink'][i % 3]]} href={data.link} tabindex="-1" aria-hidden="true">
-            <span class="cover">
-              <span class="vol">Vol. {i + 1}</span>
-              <span class="bt">{data.title}</span>
-              <span class="pic">{data.image ? <Image src={data.image} alt="" width={900} /> : <svg viewBox="0 0 400 300" preserveAspectRatio="none"><path d={rays(id, 400, 300, 80)} /></svg>}</span>
-              <span class="obi">{data.kind}</span>
-            </span>
-          </a>
-        </div>
+        <a class="table" href={data.link} tabindex="-1" aria-hidden="true">
+          {data.image
+            ? <span class="print"><Image src={data.image} alt="" width={1100} /></span>
+            : <span class="print term-print"><span class="bar"><i></i><i></i><i></i></span><code>{commands(body).map((l) => <span>{l}</span>)}</code></span>}
+        </a>
         <div class="resource-text">
           <p class="kind">{data.kind}</p>
           <h2 lang={langOf(data.title)}>{data.title}</h2>

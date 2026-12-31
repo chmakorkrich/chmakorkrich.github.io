@@ -76,4 +76,4 @@ Every post gets its own picture for links on Facebook, Telegram and so on: its c
 
 ## Certificate logos
 
-They are in `src/assets/certs/`: CWEE and CPTS are cut from your own certificates, CEH comes from EC-Council's logo guide, and CRTA uses CyberWarFare Labs' logo. Don't recolour, tilt or stretch them, and keep "v13" next to the CEH logo; EC-Council's rules ask for that.
+They are in `src/assets/certs/`: CWEE and CPTS are cut from your own certificates, CEH comes from EC-Council's logo guide, and CRTA is CyberWarFare Labs' badge. Don't recolour, tilt or stretch them, and keep "v13" next to the CEH logo; EC-Council's rules ask for that.

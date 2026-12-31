@@ -380,7 +380,7 @@ mark { background: var(--accent); color: var(--on); }
 .card { position: relative; overflow: hidden; padding: clamp(24px, 4vw, 56px); display: grid; gap: 52px; background: radial-gradient(circle at 62% 38%, #c9a465, #6f5630 90%); }
 .card > :not(#mat) { position: relative; }
 .card-top { display: grid; grid-template-columns: minmax(0, 380px) 1fr; gap: clamp(24px, 4vw, 60px); align-items: center; }
-.photo { margin: 0; rotate: -3deg; background: #fff; border: 4px solid #111214; outline: 9px solid #fff; padding: 12px 12px 0; color: #111214; filter: drop-shadow(0 2px 1px #0006) drop-shadow(0 12px 14px #0007); }
+.photo { margin: 0; rotate: -3deg; background: #fff; border: 4px solid #111214; outline: 9px solid #fff; padding: 12px 12px 0; color: #111214; box-shadow: 0 11px 2px #0005, 0 20px 26px 6px #0008; }
 .photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 46% 60%; border: 4px solid #111214; }
 .photo figcaption { white-space: nowrap; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 4px 12px; font: 400 40px/1.1 var(--display); }
 .photo svg { width: 104px; height: auto; flex: none; }
@@ -440,21 +440,18 @@ mark { background: var(--accent); color: var(--on); }
 .word:target .front, .word:target .meaning { outline: 4px solid var(--focus); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .js-cards .flip { transition: none; } }
 
-/* resources: volumes standing on the mat */
-.resource { grid-template-columns: minmax(300px, 5fr) 7fr; }
-.shelf { display: grid; place-items: center; padding: 38px 24px; border-right: var(--line) solid var(--ink); background: linear-gradient(#0003, #0000 30%, #0005), url(../assets/meow/mat.webp) center / 620px; perspective: 1300px; }
-.book { position: relative; display: block; width: min(100%, 270px); aspect-ratio: 5 / 7; text-decoration: none; color: #111214; transform: rotateY(24deg); transform-style: preserve-3d; transition: transform .35s; filter: drop-shadow(-14px 16px 12px #0008); }
-.book:hover { transform: rotateY(6deg); background: none; }
-.cover::after { content: ''; position: absolute; z-index: 1; inset: 0 auto 0 0; width: 20px; background: linear-gradient(90deg, #0007, #0002 55%, #fff5 70%, #0005 88%, #0000); }
-.cover { position: absolute; inset: 0; display: grid; grid-template-rows: auto auto 1fr auto; overflow: hidden; background: var(--spine); color: var(--bink); border: 4px solid #111214; }
-.b-straw { --spine: #ecc565; --bink: #111214; } .b-red { --spine: #b71c2c; --bink: #fff; } .b-ink { --spine: #111214; --bink: #fff; }
-.vol { font: 400 20px/1 var(--display); padding: 14px 16px 0 30px; }
-.bt { font: 400 27px/1.08 var(--display); text-transform: uppercase; padding: 6px 16px 12px 30px; }
-.pic { position: relative; overflow: hidden; border-block: 4px solid #111214; background: #fff; }
-.pic img, .pic svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
-.pic svg { fill: #111214; background: #ecc565; }
-.obi { background: #fff; color: #111214; font-weight: 700; font-size: 15px; padding: 9px 16px 9px 30px; }
-@media (max-width: 760px) { .resource { grid-template-columns: 1fr; } .shelf { border-right: 0; border-bottom: var(--line) solid var(--ink); padding-block: 30px; } .book { width: 210px; } .bt { font-size: 21px; } }
+/* resources: a print of each one on the mat */
+.resource { grid-template-columns: 7fr 5fr; }
+.table { display: grid; place-items: center; padding: clamp(28px, 4vw, 52px) clamp(24px, 3.6vw, 48px); border-right: var(--line) solid var(--ink); background: linear-gradient(#0002, #0000 30%, #0004), url(../assets/meow/mat.webp) center / 760px; text-decoration: none; }
+.table:hover { background: linear-gradient(#0002, #0000 30%, #0004), url(../assets/meow/mat.webp) center / 760px; }
+.print { display: block; width: 100%; rotate: -2deg; background: #fff; border: 4px solid #111214; outline: 9px solid #fff; padding: 10px; box-shadow: 0 11px 2px #0005, 0 20px 26px 6px #0008; transition: rotate .2s; }
+.resource:nth-of-type(even) .print { rotate: 2deg; } .table:hover .print, .resource:nth-of-type(even) .table:hover .print { rotate: 0deg; }
+.print img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 0 0; border: 4px solid #111214; }
+.term-print .bar { display: flex; gap: 8px; padding: 12px 14px; background: #2b2e33; } .term-print i { width: 13px; height: 13px; border-radius: 50%; background: #c8202f; } .term-print i:nth-child(2) { background: #ecc565; } .term-print i:nth-child(3) { background: #5f9e6e; }
+.term-print code { display: grid; gap: 8px; padding: 24px 20px 34px; background: #111214; color: #f1f3f4; font: 400 17px/1.5 var(--mono); overflow-wrap: anywhere; }
+.term-print code span::before { content: '$ '; color: #ecc565; }
+.logo.light { background: #fff; padding: 7px; }
+@media (max-width: 860px) { .resource { grid-template-columns: 1fr; } .table { border-right: 0; border-bottom: var(--line) solid var(--ink); } }
 
 /* writing: he looks over the edge of the first page */
 .page-title.peeking { position: relative; padding-right: clamp(150px, 21vw, 290px); }

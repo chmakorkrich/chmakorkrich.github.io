@@ -5,13 +5,13 @@ import avatar from '../assets/avatar.jpg';
 import cwee from '../assets/certs/cwee.webp';
 import cpts from '../assets/certs/cpts.webp';
 import ceh from '../assets/certs/ceh.webp';
-import cwl from '../assets/certs/cwl.webp';
+import crta from '../assets/certs/crta.webp';
 import Badge from '../components/Badge.astro';
 import { NAME, BOX } from '../meow/name.js';
 import { langOf, about, profile, certs, results } from '../site.js';
 // The issuers' own logos, never recoloured, tilted or cropped into: EC-Council's rules ask for that, and for the version beside it
-const logos: Record<string, { src: ImageMetadata; round?: boolean }> = {
-  CWEE: { src: cwee, round: true }, CPTS: { src: cpts, round: true }, 'CEH v13': { src: ceh }, CRTA: { src: cwl },
+const logos: Record<string, { src: ImageMetadata; round?: boolean; light?: boolean }> = {
+  CWEE: { src: cwee, round: true }, CPTS: { src: cpts, round: true }, 'CEH v13': { src: ceh }, CRTA: { src: crta, round: true, light: true },
 };
 const bursts = [{ fill: '#f0c86e', r: -7 }, { fill: '#fff', r: 5 }, { fill: '#c8202f', ink: '#fff', r: -4 }];
 ---
@@ -33,7 +33,7 @@ const bursts = [{ fill: '#f0c86e', r: -7 }, { fill: '#fff', r: 5 }, { fill: '#c8
       <section class="stuck">
         <h2>Certifications</h2>
         <ul class="stickers four" style="--n:4">
-          {certs.map((c) => <li><span class:list={['logo', { round: logos[c.short]?.round }]}>{logos[c.short] && <Image src={logos[c.short].src} alt="" width={460} />}</span><div><b>{c.short}</b><strong>{c.name}</strong><span>{c.by}</span></div></li>)}
+          {certs.map((c) => <li><span class:list={['logo', { round: logos[c.short]?.round, light: logos[c.short]?.light }]}>{logos[c.short] && <Image src={logos[c.short].src} alt="" width={460} />}</span><div><b>{c.short}</b><strong>{c.name}</strong><span>{c.by}</span></div></li>)}
         </ul>
       </section>
       <section class="stuck">
