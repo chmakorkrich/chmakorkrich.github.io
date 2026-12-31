@@ -1,0 +1,72 @@
+---
+import { render } from 'astro:content';
+import { getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import MangaPage from '../../components/MangaPage.astro';
+import Terms from '../../components/Terms.astro';
+import { rays, lettering } from '../../manga/shapes.js';
+import { getPosts, fmtDate, isoDate, langOf } from '../../site.js';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({ params: { slug: post.id }, props: { post, newer: posts[i - 1], older: posts[i + 1] } }));
+}
+
+const { post, newer, older } = Astro.props;
+const { title, date, category, cover, coverPosition, description, tags } = post.data;
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth <= 3);
+const og = cover && (await getImage({ src: cover, width: 1200, height: 630, fit: 'cover', position: coverPosition, format: 'jpg' })).src;
+const around = [newer && [newer, 'Next chapter'], older && [older, 'Previous chapter']].filter(Boolean);
+const size = lettering(title, 84, 32, 15);
+const sizeTall = lettering(title, 86, 60, 24);
+---
+<Base title={title} description={description} image={og} type="article" page="posts">
+  <header class="splash night" style={`--art:url(/art/${post.id}.webp);--wf:${size.toFixed(2)}cqw;--tf:${sizeTall.toFixed(2)}cqw;view-transition-name:post-${post.id}`}>
+    <div class="in">
+      <span class="dots"></span>
+      <svg class="rays" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true"><path d={rays(post.id, 1200, 600, 150)} /></svg>
+      <span class="cap">Chapter {post.number}</span>
+      <h1 class="shout" lang={langOf(title)}>{title}</h1>
+    </div>
+  </header>
+  <div class="caption">
+    <p lang={langOf(description)}>{description}</p>
+    <p class="meta"><time datetime={isoDate(date)}>{fmtDate(date)}</time><span>{category}</span></p>
+  </div>
+  <div class:list={['story', { solo: toc.length < 3 }]}>
+    {toc.length > 2 && (
+      <nav class="toc" aria-label="In this chapter">
+        <details open>
+          <summary>In this chapter</summary>
+          <ol>{toc.map((h) => <li class={`d${h.depth}`}><a href={`#${h.slug}`} lang={langOf(h.text)}>{h.text}</a></li>)}</ol>
+        </details>
+      </nav>
+    )}
+    <article class="prose" lang={langOf(post.body)}>
+      <Terms><Content /></Terms>
+      {tags.length > 0 && <p class="meta tags">{tags.map((tag) => <span>#{tag}</span>)}</p>}
+    </article>
+  </div>
+  {around.length > 0 && <MangaPage posts={around.map((a) => a[0])} labels={around.map((a) => a[1])} offset={1} />}
+</Base>
+<script>
+  import '../../scripts/copy.js';
+  import '../../scripts/terms.js';
+  const toc = document.querySelector('.toc details');
+  if (matchMedia('(max-width: 1080px)').matches) toc?.removeAttribute('open');
+  // Mark the section being read
+  const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('.toc a')].map((a) => [decodeURIComponent(a.hash.slice(1)), a]));
+  const heads = [...document.querySelectorAll<HTMLElement>('.prose :is(h1,h2,h3)[id]')].filter((h) => links.has(h.id));
+  let current: HTMLAnchorElement | undefined;
+  const mark = () => {
+    const h = heads.findLast((x) => x.getBoundingClientRect().top < innerHeight * 0.3);
+    const a = h && links.get(h.id);
+    if (a === current) return;
+    current?.removeAttribute('aria-current');
+    a?.setAttribute('aria-current', 'true');
+    current = a;
+  };
+  addEventListener('scroll', mark, { passive: true });
+  mark();
+</script>

@@ -1,0 +1,62 @@
+---
+import '@fontsource/koulen';
+import '@fontsource-variable/kantumruy-pro';
+import '@fontsource/iosevka/latin-400.css';
+import '@fontsource/iosevka/latin-700.css';
+import '../styles/site.css';
+import Search from '../components/Search.astro';
+import { links, description as siteDescription } from '../site.js';
+
+const { title, description = siteDescription, page = '', image = '/og.png', type = 'website', noindex } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const nav = [['writing', 'Writing'], ['glossary', 'Glossary'], ['resources', 'Resources'], ['about', 'About']];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title ? `${title} | chmakorkrich` : 'Yun Mony | chmakorkrich'}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="alternate" type="application/rss+xml" title="chmakorkrich" href="/atom.xml" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title ?? 'Yun Mony'} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e0f11" media="(prefers-color-scheme: dark)" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <slot name="before" />
+    <header class="top wrap">
+      <a class="brand" href="/">chmakorkrich</a>
+      <nav>
+        {nav.map(([slug, label]) => <a href={`/${slug}/`} aria-current={page === slug ? 'page' : undefined}>{label}</a>)}
+      </nav>
+      <button class="find" type="button" data-search hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13ZM15.500 15.500 21 21" fill="none" stroke="currentColor" stroke-width="3" /></svg>
+        <span>Search</span>
+      </button>
+    </header>
+    <main id="main" class="wrap"><slot /></main>
+    <footer class="wrap">
+      <div class="panel blue foot">
+        <h2>Get in touch</h2>
+        <ul class="contact">
+          <li><a href={`mailto:${links.email}`}>Email</a></li>
+          <li><a href={links.github}>GitHub</a></li>
+          <li><a href={links.x}>X</a></li>
+          <li><a href={links.htb}>Hack The Box</a></li>
+          <li><a href="/atom.xml">RSS</a></li>
+        </ul>
+        <p>The security material here is for authorized assessments, labs, education and CTFs.</p>
+      </div>
+    </footer>
+    <Search />
+  </body>
+</html>

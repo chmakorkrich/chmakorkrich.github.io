@@ -1,35 +1,59 @@
-# chmakorkrich.github.io
+# chmakorkrich site
 
-The source for [chmakorkrich.github.io](https://chmakorkrich.github.io), Yun Mony’s offensive-security blog and research notes.
+Portfolio and blog, built with [Astro](https://astro.build). One site; posts can mix Khmer and English freely.
 
-The site is generated with [Hexo](https://hexo.io/) and the [Butterfly](https://butterfly.js.org/en/) theme, then deployed to GitHub Pages with GitHub Actions.
-
-## Local development
-
-```bash
-npm install
-npm run server
+```sh
+pnpm install
+pnpm dev        # preview at http://localhost:4321, drafts included
+pnpm build      # final site in dist/, drafts left out
 ```
 
-Open <http://localhost:4000>.
+## Write a post
 
-## Build and validate
-
-```bash
-npm test
+```sh
+pnpm new "Blind XSS notes"
 ```
 
-Generated files are written to `public/`. The validation step checks the main routes and local links before deployment.
+This creates a draft in `src/content/posts/`. The file name becomes the address: `blind-xss-notes.md` is served at `/posts/blind-xss-notes/`. Remove `draft: true` when it is ready.
 
-## Content
+You can open `src/content/posts/` as an Obsidian vault. Set Settings, Files and links, Default location for new attachments to the subfolder `images`. Pasted images (`![[shot.png]]`) and callouts (`> [!note]`, `> [!warning]`) both work.
 
-- Articles: `source/_posts/`
-- Images: `source/assets/img/`
-- Theme overrides: `_config.butterfly.yml`
-- Custom styles: `source/css/custom.css`
+| Field | Meaning |
+| --- | --- |
+| `title`, `date`, `category`, `description` | Required |
+| `cover` | Optional, such as `./images/cover/name.png`. It is turned into halftone dots automatically. Without one, the site draws its own art from the file name |
+| `coverPosition` | Optional, which part of the cover to keep when cropped, such as `right` |
 
-Existing articles retain their `/posts/:slug/` URLs.
+## Publish
 
-## Authorized use
+```sh
+git add -A
+git commit -m "Add a post"
+git push
+```
 
-The security material on this site is intended for authorized assessments, labs, education, and CTF environments.
+GitHub builds the site and updates https://chmakorkrich.github.io in a minute or two. The old Hexo site is in this repo's history, up to commit `f911943`.
+
+## Add a glossary term
+
+```sh
+pnpm term "Path traversal"
+```
+
+This creates a draft in `src/content/glossary/`. Write one or two sentences in `short` and any longer explanation below the fields, then remove `draft: true`. The first time a post mentions the term, or one of its `aliases`, it becomes a link and shows `short` in a bubble. You don't need to change the post.
+
+Search covers posts, the glossary and resources. It updates itself on every build.
+
+## Add a resource
+
+Add a Markdown file to `src/content/resources/`; copy an existing one to start. `title`, `kind`, `description` and `link` are required, `image` and `order` are optional. The text below the fields appears under "How to use it".
+
+To host the download here, put the file in `public/files/` and set `link: /files/name.zip`.
+
+## Change anything else
+
+- Certifications, competition results, links and the About text: `src/site.js`
+- Colours, type and layout: `src/styles/site.css`
+- Manga panel shapes: `PAGES` in `src/manga/shapes.js`; halftone dots: `src/manga/halftone.js`
+- Avatar: `src/assets/avatar.jpg` (the favicon and share image in `public/` are separate files)
+- Moving avatar on the home page: `src/scripts/alive.js`. It uses two layers cut from the avatar, so after changing the picture, run the command at the top of `scripts/cut-avatar.py`. To go back to a still picture, remove the `<canvas>` and the last `<script>` from `src/pages/index.astro`

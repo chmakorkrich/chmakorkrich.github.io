@@ -1,0 +1,6 @@
+---
+import { linkTerms } from '../glossary.js';
+import { getGlossary } from '../site.js';
+const html = linkTerms(await Astro.slots.render('default'), await getGlossary());
+---
+<Fragment set:html={html} />

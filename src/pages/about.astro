@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import avatar from '../assets/avatar.jpg';
+import Results from '../components/Results.astro';
+import { about, certs } from '../site.js';
+---
+<Base title="About" page="about">
+  <div class="page">
+    <section class="panel about">
+      <div class="about-art"><Image src={avatar} alt="" width={1000} loading="eager" /></div>
+      <div class="about-text">
+        <h1>About</h1>
+        {about.map((p) => <p>{p}</p>)}
+      </div>
+    </section>
+    <div class="pair">
+      <section class="panel">
+        <h2>Certifications</h2>
+        <ul class="cert-list">
+          {certs.map((c) => <li><b>{c.short}</b><div><strong>{c.name}</strong><span>{c.by}</span></div></li>)}
+        </ul>
+      </section>
+      <section class="panel">
+        <h2>Competitions</h2>
+        <Results />
+        <p>I also took part in Advent of Cyber 2025 on TryHackMe and Cyber Apocalypse 2026 on Hack The Box.</p>
+      </section>
+    </div>
+  </div>
+</Base>

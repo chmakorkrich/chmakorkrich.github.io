@@ -1,0 +1,28 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { getGlossary, langOf } from '../site.js';
+const intro = 'ពាក្យសន្តិសុខ ពន្យល់ជាភាសាខ្មែរងាយៗ។';
+const entries = await getGlossary();
+const items = await Promise.all(entries.map(async (e) => ({ ...e, ...(await render(e)) })));
+---
+<Base title="Glossary" description={`Security terms explained in simple Khmer. ${intro}`} page="glossary">
+  <header class="page-title"><h1>Glossary</h1><p lang="km">{intro}</p></header>
+  <nav class="jump" aria-label="Terms">
+    {items.map(({ id, data }) => <a href={`#${id}`}>{data.term}</a>)}
+  </nav>
+  <div class="words">
+    {items.map(({ id, data, Content }) => (
+      <section id={id}>
+        <header>
+          <h2>{data.term}</h2>
+          {data.full && <p>{data.full}</p>}
+        </header>
+        <div class="meaning" lang={langOf(data.short)}>
+          <p class="short">{data.short}</p>
+          <div class="prose"><Content /></div>
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>

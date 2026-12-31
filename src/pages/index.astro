@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import avatar from '../assets/avatar.jpg';
+import figure from '../assets/hero/figure.webp';
+import sky from '../assets/hero/sky.webp';
+import MangaPage from '../components/MangaPage.astro';
+import Results from '../components/Results.astro';
+import { certs, getPosts, getResources, langOf } from '../site.js';
+const latest = (await getPosts()).slice(0, 3);
+const resources = (await getResources()).slice(0, 3);
+const [cwee, cpts, ...others] = certs;
+---
+<Base>
+  <div class="page">
+    <section class="panel hero">
+      <div class="hero-text">
+        <h1>Yun Mony</h1>
+        <p class="lead">I like security. I break things to learn how they work, then write it down.</p>
+        <p>A student of the craft, from Cambodia.</p>
+        <p class="actions">
+          <a class="button" href="/writing/">Read the writing</a>
+          <a class="button plain" href="/about/">About me</a>
+        </p>
+      </div>
+      <div class="hero-art">
+        <div>
+          <Image src={avatar} alt="" width={1000} loading="eager" fetchpriority="high" />
+          <canvas id="alive" data-figure={figure.src} data-sky={sky.src} aria-hidden="true"></canvas>
+          <svg viewBox="40 24 236 190" aria-hidden="true">
+            <path d="M52 92C56 44 116 26 170 34C232 40 270 70 262 114C258 136 240 150 226 158L268 206L188 172C112 184 48 146 52 92Z" fill="#fff" stroke="#111214" stroke-width="7" stroke-linejoin="round" />
+            <text x="157" y="122" text-anchor="middle" font-size="56" fill="#111214" lang="km">សួស្ដី</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="certs" aria-labelledby="certs">
+      <h2 id="certs" class="sr">Certifications</h2>
+      <article class="panel night">
+        <p class="big">100/100</p>
+        <h3>{cwee.name}</h3>
+        <p>{cwee.by}, {cwee.short}. Passed with full marks on 3 November 2026.</p>
+        <p><a href="/posts/cwee-journey/">Read how it went</a></p>
+      </article>
+      <article class="panel blue">
+        <p class="big">14/14</p>
+        <h3>{cpts.name}</h3>
+        <p>{cpts.by}, {cpts.short}. Every flag in a ten-day exam, then one long report.</p>
+        <p><a href="/posts/cpts/">Read the CPTS story</a></p>
+      </article>
+      <div class="stack">
+        {others.map((c) => (
+          <article class="panel">
+            <p class="mid">{c.short}</p>
+            <h3>{c.name}</h3>
+            <p>{c.by}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="latest" aria-labelledby="latest">
+      <header class="head"><h2 id="latest">Latest writing</h2><a href="/writing/">All posts</a></header>
+      <MangaPage posts={latest} tag="h3" />
+    </section>
+
+    <div class="pair">
+      <section class="panel" aria-labelledby="results">
+        <h2 id="results">Competitions</h2>
+        <Results />
+      </section>
+      <section class="panel" aria-labelledby="resources">
+        <header class="head"><h2 id="resources">Resources</h2><a href="/resources/">All resources</a></header>
+        <ul class="projects">
+          {resources.map(({ id, data }) => (
+            <li><h3><a href={`/resources/#${id}`}>{data.title}</a></h3><p lang={langOf(data.description)}>{data.description}</p></li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </div>
+</Base>
+<script>import '../scripts/alive.js';</script>

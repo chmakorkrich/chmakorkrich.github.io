@@ -1,0 +1,35 @@
+---
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { getResources, langOf } from '../site.js';
+const intro = 'Things I make and share, for anyone who finds them useful.';
+const items = await Promise.all((await getResources()).map(async (r) => ({ ...r, ...(await render(r)) })));
+const action = (link) => (link.startsWith('/') ? 'Download' : /github\.com/.test(link) ? 'Get it on GitHub' : 'Open');
+---
+<Base title="Resources" description={intro} page="resources">
+  <div class="page">
+    <section class="panel blue title-panel">
+      <h1>Resources</h1>
+      <p class="lead">{intro}</p>
+    </section>
+    {items.map(({ id, data, body, Content }) => (
+      <article id={id} class:list={['panel resource', { bare: !data.image }]}>
+        {data.image && <a class="shot" href={data.link}><Image src={data.image} alt={data.imageAlt} width={1200} /></a>}
+        <div class="resource-text">
+          <p class="kind">{data.kind}</p>
+          <h2 lang={langOf(data.title)}>{data.title}</h2>
+          <p lang={langOf(data.description)}>{data.description}</p>
+          <p class="actions"><a class="button" href={data.link} download={data.link.startsWith('/') || undefined}>{action(data.link)}</a></p>
+        </div>
+        {body?.trim() && (
+          <details>
+            <summary>How to use it</summary>
+            <div class="prose" lang={langOf(body)}><Content /></div>
+          </details>
+        )}
+      </article>
+    ))}
+  </div>
+</Base>
+<script>import '../scripts/copy.js';</script>

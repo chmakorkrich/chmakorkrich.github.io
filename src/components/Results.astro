@@ -1,0 +1,11 @@
+---
+import { results } from '../site.js';
+---
+<ul class="results">
+  {results.map((r) => (
+    <li>
+      <b><span>Top</span> {r.place}</b>
+      <div><strong>{r.event}</strong><span>{r.note}</span></div>
+    </li>
+  ))}
+</ul>

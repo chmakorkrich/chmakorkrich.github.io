@@ -1,19 +1,6 @@
-# Hexo build output and dependencies
-node_modules
-public
-db.json
-.deploy_git
-.cache
-.hexo-render-cache.json
-.jekyll-cache
-
-# IDE configurations
-.idea
-.vscode/*
-!.vscode/settings.json
-!.vscode/extensions.json
-!.vscode/tasks.json
-
-# Misc
+node_modules/
+dist/
+.astro/
+.obsidian/
+.trash/
 .DS_Store
-npm-debug.log*

@@ -1,0 +1,34 @@
+---
+// One manga page: up to five posts, each in its own slanted panel.
+import { Image } from 'astro:assets';
+import { wide, tall, rays, lettering } from '../manga/shapes.js';
+import { postUrl, langOf, fmtDate, isoDate } from '../site.js';
+const { posts, tag: Tag = 'h2', labels = [], offset = 0 } = Astro.props;
+const w = wide(posts.length), t = tall(posts.length);
+const tones = ['night', 'blue', 'paper', 'paper', 'night'];
+const vars = (p, k) => `--${k}o:${p.outer};--${k}i:${p.inner};--${k}s:${p.safe[0]};--${k}e:${p.safe[1]};--${k}b:${p.safe[2]};--${k}l:${p.safe[3]};`;
+const box = (p, k) => p.box.split(';').map((s) => `--${k}-${s}`).join(';') + ';';
+const size = (title, p, share) => lettering(title, p.room[0], p.room[1] * share, p.wide ? 13 : 17).toFixed(2);
+---
+<div class="manga" style={`--wr:${w.W}/${w.H};--tr:${t.W}/${t.H}`}>
+  {posts.map((post, i) => {
+    const { title, description, date, category, cover, coverPosition } = post.data;
+    const a = w.panels[i], b = t.panels[i];
+    return (
+      <a class:list={['frame', tones[(i + offset) % 5], { wide: a.wide }]} href={postUrl(post)}
+        style={`${box(a, 'w')}${box(b, 't')}${vars(a, 'w')}${vars(b, 't')}--wf:${size(title, a, a.wide ? 0.46 : 0.44)}cqw;--tf:${size(title, b, 0.44)}cqw;view-transition-name:post-${post.id}`}>
+        <span class="in">
+          <span class="dots" style={`--art:url(/art/${post.id}.webp)`}></span>
+          {cover && <Image class="colour" src={cover} alt="" width={900} height={600} fit="cover" position={coverPosition} />}
+          {a.wide && <svg class="rays" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true"><path d={rays(post.id, 1200, 600)} /></svg>}
+          <span class="cap">{labels[i] ?? `Chapter ${post.number}`}</span>
+          <span class="say">
+            <Tag class="shout" lang={langOf(title)}>{title}</Tag>
+            {a.wide && <span class="sum" lang={langOf(description)}>{description}</span>}
+            <span class="when"><time datetime={isoDate(date)}>{fmtDate(date, 'short')}</time><span>{category}</span></span>
+          </span>
+        </span>
+      </a>
+    );
+  })}
+</div>
