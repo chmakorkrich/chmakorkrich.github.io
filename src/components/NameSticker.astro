@@ -1,15 +1,10 @@
 ---
 // The name as a die-cut sticker. `mud` splashes it, `id` keeps its parts apart from another one on the page.
 import { NAME, BOX } from '../meow/name.js';
+import { splasher } from '../meow/blob.js';
 const { id, mud = false, edge = 30, label = 'ឆ្មាកក្រិច', lang = 'km', path = NAME, box = BOX, claws = false } = Astro.props;
 const [x0, y0, x1, y1] = box, m = edge / 2 + 3, w = x1 - x0, h = y1 - y0;
-let seed = 11;
-const rnd = (a: number, b: number) => { seed = (seed * 16807) % 2147483647; return a + (seed / 2147483647) * (b - a); };
-const blob = (x: number, y: number, r: number) => {
-  const n = 11, p = Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2, q = r * rnd(0.74, 1.2); return [x + Math.cos(a) * q, y + Math.sin(a) * q]; });
-  const mid = (a: number[], b: number[]) => `${((a[0] + b[0]) / 2).toFixed(1)} ${((a[1] + b[1]) / 2).toFixed(1)}`;
-  return `M${mid(p[n - 1], p[0])}` + p.map((c, i) => `Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${mid(c, p[(i + 1) % n])}`).join('') + 'Z';
-};
+const { rnd, blob } = splasher(11);
 // Three scratches, thin at both ends
 const claw = [0, 1, 2].map((i) => { const x = x0 + w * (0.8 + i * 0.085), y = y0 + h * (-0.03 + i * 0.05), l = h * 0.92, s = -w * 0.2; return `M${x} ${y}Q${x + s * 0.45 + 13} ${y + l * 0.5} ${x + s} ${y + l}Q${x + s * 0.45 - 3} ${y + l * 0.45} ${x} ${y}Z`; }).join('');
 const soft = mud ? Array.from({ length: 9 }, () => blob(rnd(x0, x1), rnd(y0 + h * 0.35, y1), rnd(14, 34))).join('') : '';

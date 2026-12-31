@@ -1,0 +1,16 @@
+---
+// The small name in the top bar: straw in the dark, ink in the light, muddy in both. Pointing at it washes it.
+import { NAME, BOX } from '../meow/name.js';
+import { splasher } from '../meow/blob.js';
+const [x0, y0, x1, y1] = BOX, w = x1 - x0, h = y1 - y0;
+const { rnd, blob } = splasher(11);
+const mud = Array.from({ length: 10 }, (_, i) => blob(x0 + (i + rnd(0.2, 0.8)) * (w / 10), rnd(y0 + h * 0.6, y1), rnd(22, 42))).join('') + Array.from({ length: 12 }, () => blob(rnd(x0, x1), rnd(y0 + h * 0.2, y0 + h * 0.7), rnd(5, 10))).join('');
+---
+<svg viewBox={`${x0} ${y0} ${w} ${h}`} role="img" aria-label="ឆ្មាកក្រិច, home" lang="km">
+  <defs>
+    <linearGradient id="brand-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" /><stop offset=".5" /><stop offset="1" /></linearGradient>
+    <clipPath id="brand-cut"><path d={NAME} /></clipPath>
+  </defs>
+  <path d={NAME} fill="url(#brand-fill)" />
+  <g clip-path="url(#brand-cut)"><path class="brand-mud" d={mud} /></g>
+</svg>

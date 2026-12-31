@@ -4,7 +4,7 @@ import '@fontsource-variable/kantumruy-pro';
 import '@fontsource/iosevka/latin-400.css';
 import '@fontsource/iosevka/latin-700.css';
 import '../styles/site.css';
-import { NAME, BOX } from '../meow/name.js';
+import Brand from '../components/Brand.astro';
 import Search from '../components/Search.astro';
 import { links, description as siteDescription } from '../site.js';
 
@@ -37,7 +37,7 @@ const nav = [['writing', 'Writing'], ['glossary', 'Glossary'], ['resources', 'Re
     <a class="skip" href="#main">Skip to content</a>
     <slot name="before" />
     <header class="top wrap">
-      <a class="brand" href="/"><svg viewBox={`${BOX[0]} ${BOX[1]} ${BOX[2] - BOX[0]} ${BOX[3] - BOX[1]}`} role="img" aria-label="ឆ្មាកក្រិច, home" lang="km"><path d={NAME} fill="currentColor" /></svg></a>
+      <a class="brand" href="/"><Brand /></a>
       <nav>
         {nav.map(([slug, label]) => <a href={`/${slug}/`} aria-current={page === slug ? 'page' : undefined}>{label}</a>)}
       </nav>
