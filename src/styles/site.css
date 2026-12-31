@@ -335,3 +335,6 @@ mark { background: var(--blue); color: var(--black); }
 .night { --flower: #2b2e33; }
 .blue { --flower: #84c8dd; }
 @media (max-width: 800px) { .foot { padding-bottom: 66vw; } .foot::before { width: 100%; bottom: 0; -webkit-mask: url(../assets/khmer/bayon.webp) 100% 100% / cover, linear-gradient(#0000, #000 34%); -webkit-mask-composite: source-in; mask: url(../assets/khmer/bayon.webp) 100% 100% / cover, linear-gradient(#0000, #000 34%); mask-composite: intersect; } }
+.paw { width: 44px; height: 44px; margin: 22px 0 0 -8px; padding: 8px; rotate: -14deg; }
+.paw svg { display: block; fill: #5a3f25; opacity: .8; }
+.blue .paw:hover { background: none; } .paw:hover svg { opacity: 1; scale: 1.15; }

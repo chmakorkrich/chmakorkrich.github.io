@@ -7,7 +7,7 @@ import inkTheme from './src/ink-theme.js';
 export default defineConfig({
   site: 'https://chmakorkrich.github.io',
   trailingSlash: 'ignore',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.endsWith('/meow/') })],
   image: { layout: 'constrained' },
   // Index pages of the old Hexo site
   redirects: {

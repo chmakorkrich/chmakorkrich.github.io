@@ -56,8 +56,18 @@ const nav = [['writing', 'Writing'], ['glossary', 'Glossary'], ['resources', 'Re
           <li><a href="/atom.xml">RSS</a></li>
         </ul>
         <p>The security material here is for authorized assessments, labs, education and CTFs.</p>
+        <a class="paw" href="/meow/" aria-label="ឆ្មាកក្រិច"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 30C42 30 52 41 50 50C48 58 40 56 32 56S16 58 14 50C12 41 22 30 32 30Z" /><ellipse cx="11" cy="28" rx="6" ry="9" transform="rotate(-24 11 28)" /><ellipse cx="24" cy="15" rx="6.500" ry="10" transform="rotate(-8 24 15)" /><ellipse cx="40" cy="15" rx="6.500" ry="10" transform="rotate(8 40 15)" /><ellipse cx="53" cy="28" rx="6" ry="9" transform="rotate(24 53 28)" /></svg></a>
       </div>
     </footer>
     <Search />
+    <script>
+      // Something answers to its name
+      let typed = '';
+      addEventListener('keydown', (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey || (e.target as HTMLElement).closest?.('input, textarea, dialog')) return;
+        typed = (typed + e.key.toLowerCase()).slice(-4);
+        if (typed === 'meow') location.href = '/meow/';
+      });
+    </script>
   </body>
 </html>
