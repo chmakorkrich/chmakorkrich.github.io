@@ -141,7 +141,6 @@ stage.addEventListener('pointermove', (e) => {
 });
 const up = () => { if (down === 'cat' && moved <= 6) { meow(); sticker.animate([{ scale: 1 }, { scale: '1.04 .95' }, { scale: 1 }], { duration: 260 }); } down = null; last = null; };
 stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', () => { down = null; last = null; });
-$('#wash').addEventListener('click', () => { if (!busy) clean(); });
 
 let side = 1;
 function paw(x, y) {

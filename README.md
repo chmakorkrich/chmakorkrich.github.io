@@ -66,5 +66,5 @@ To host the download here, put the file in `public/files/` and set `link: /files
 ## ឆ្មាកក្រិច
 
 - The cat is drawn in `src/meow/cat.js`, the mat in `src/meow/mat.js`. His page is `/meow/`; typing `meow` on any page opens it.
-- `node scripts/cat-pictures.mjs` makes the tab icon and the pictures in `public/cat/` again after a change to the drawing.
+- `node scripts/cat-pictures.mjs` makes the tab icon, and profile pictures in `pictures/`, which stays on your computer.
 - `scripts/khmer-name.py` turns the name into outlines from the Koulen font.

@@ -1,9 +1,10 @@
-// Pictures of ឆ្មាកក្រិច from the drawing in src/meow/cat.js: the tab icon and the ones to download.
+// Pictures of ឆ្មាកក្រិច from the drawing in src/meow/cat.js: the tab icon, and profile pictures in pictures/ (not part of the site).
 // node scripts/cat-pictures.mjs
 import sharp from 'sharp';
-import { readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { draw, HEAD, BODY, TAIL } from '../src/meow/cat.js';
 
+mkdirSync('pictures', { recursive: true });
 let seed = 77;
 const rnd = (a, b) => { seed = (seed * 16807) % 2147483647; return a + (seed / 2147483647) * (b - a); };
 const blob = (x, y, r) => {
@@ -27,9 +28,9 @@ const png = (buf) => sharp(buf).png({ compressionLevel: 9 });
 const FACE = '2 -52 596 596', face = (dirty) => draw({ tail: false }) + (dirty ? mud(false) : '');
 const shadow = '<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="9" stdDeviation="9" flood-opacity=".5"/></filter></defs>';
 const mat = `<image href="data:image/png;base64,${(await sharp(readFileSync(new URL('../src/assets/meow/mat.webp', import.meta.url))).png().toBuffer()).toString('base64')}" x="2" y="-52" width="596" height="596"/>`;
-await sharp(svg(FACE, 1024, `${shadow}${mat}<g filter="url(#sh)">${face(true)}</g>`)).flatten().jpeg({ quality: 92, chromaSubsampling: '4:4:4' }).toFile('public/cat/chmakorkrich-pfp-mat.jpg');
-await png(svg(FACE, 1024, `<rect x="2" y="-52" width="596" height="596" fill="#a4dded"/>${face(true)}`)).toFile('public/cat/chmakorkrich-pfp-blue.png');
-await png(svg('0 0 660 660', 1024, `<g transform="translate(0 6)">${draw()}${mud(true)}</g>`)).toFile('public/cat/chmakorkrich-sticker.png');
+await sharp(svg(FACE, 1024, `${shadow}${mat}<g filter="url(#sh)">${face(true)}</g>`)).flatten().jpeg({ quality: 92, chromaSubsampling: '4:4:4' }).toFile('pictures/chmakorkrich-pfp-mat.jpg');
+await png(svg(FACE, 1024, `<rect x="2" y="-52" width="596" height="596" fill="#a4dded"/>${face(true)}`)).toFile('pictures/chmakorkrich-pfp-blue.png');
+await png(svg('0 0 660 660', 1024, `<g transform="translate(0 6)">${draw()}${mud(true)}</g>`)).toFile('pictures/chmakorkrich-sticker.png');
 
 // The tab icon: only his head and the krama, no whiskers, so it still reads at 16 pixels
 const icon = draw({ tail: false, whiskers: false, edge: 34 });
