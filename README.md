@@ -62,3 +62,9 @@ To host the download here, put the file in `public/files/` and set `link: /files
 
 - Temple flower: drawn by `node scripts/khmer.mjs`
 - Angkor Wat behind the avatar and the Bayon face in the footer: made from photos by `scripts/khmer-photos.py`. Both photos are CC0 on Wikimedia Commons: [Angkor Wat, Émile Gsell, 1866, The Met](https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_Ouest_de_la_Grande_Pagode_MET_DP151650.jpg) and [Bayon](https://commons.wikimedia.org/wiki/File:Angkor_Thom_Bayon_(9725019051).jpg)
+
+## ឆ្មាកក្រិច
+
+- The cat is drawn in `src/meow/cat.js`, the mat in `src/meow/mat.js`. His page is `/meow/`; typing `meow` on any page opens it.
+- `node scripts/cat-pictures.mjs` makes the tab icon and the pictures in `public/cat/` again after a change to the drawing.
+- `scripts/khmer-name.py` turns the name into outlines from the Koulen font.

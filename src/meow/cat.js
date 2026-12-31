@@ -11,7 +11,8 @@ const FUR = '#fbfaf6', PATCH = '#2a2b2f', BLUE = '#a4dded';
 
 const eye = (id, x, y, rx, ry) => `<g clip-path="url(#lid${id})"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${BLUE}" stroke="${INK}" stroke-width="9"/><g class="pupil" data-r="${id}"><ellipse cx="${x}" cy="${y + 2}" rx="${rx * 0.36}" ry="${ry * 0.7}" fill="${INK}"/><circle cx="${x - rx * 0.24}" cy="${y - ry * 0.3}" r="${rx * 0.2}" fill="#fff"/></g></g>`;
 
-export const cat = `
+// `tail` and `whiskers` can be left out for small or cropped pictures; `edge` is the white cut around him
+export const draw = ({ tail = true, whiskers = true, edge = 46 } = {}) => `
 <defs>
   <pattern id="krama" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(12)">
     <rect width="24" height="24" fill="#f6e3da"/><path d="M0 0h12v24H0zM0 0h24v12H0z" fill="#c8202f" fill-opacity=".52"/><path d="M0 0h12v12H0z" fill="#a80f22"/>
@@ -19,10 +20,10 @@ export const cat = `
   <clipPath id="lid0"><path d="M160 198C212 192 246 200 292 234V300H160Z"/></clipPath><clipPath id="lid1"><path d="M312 240C358 212 392 210 440 224V300H312Z"/></clipPath>
   <clipPath id="in-head"><path d="${HEAD}"/></clipPath><clipPath id="in-body"><path d="${BODY}"/></clipPath><clipPath id="in-tail"><path d="${TAIL}"/></clipPath>
 </defs>
-<g fill="#fff" stroke="#fff" stroke-width="46" stroke-linejoin="round">${SHAPES.map((d) => `<path d="${d}"/>`).join('')}</g>
-${fill(TAIL, FUR)}
+<g fill="#fff" stroke="#fff" stroke-width="${edge}" stroke-linejoin="round">${SHAPES.filter((d) => tail || d !== TAIL).map((d) => `<path d="${d}"/>`).join('')}</g>
+${tail ? `${fill(TAIL, FUR)}
 <g clip-path="url(#in-tail)"><path d="M540 430L600 500L640 400Z" fill="${PATCH}"/></g>
-${line(TAIL, 11)}
+${line(TAIL, 11)}` : ''}
 ${fill(BODY, FUR)}
 <g clip-path="url(#in-body)"><path d="M470 400C400 420 392 500 430 540C450 560 480 540 490 520Z" fill="${PATCH}"/></g>
 ${line(BODY, 11)}
@@ -45,7 +46,7 @@ ${line('M164 470L182 476M158 500L178 503', 8)}
   <path d="M283 264Q300 256 317 264Q314 280 300 286Q286 280 283 264Z" fill="#e8838a" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/>
   ${line('M300 286V300C288 322 260 322 246 306M300 300C314 324 344 320 356 300')}
   <path d="M322 314L332 340L343 311Z" fill="#fff" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
-  ${line('M196 282L78 264M194 298L72 306M200 314L96 344M404 282L520 258M406 298L470 302L524 288M400 314L506 346', 6)}
+  ${whiskers ? line('M196 282L78 264M194 298L72 306M200 314L96 344M404 282L520 258M406 298L470 302L524 288M400 314L506 346', 6) : ''}
   <g fill="${INK}"><circle cx="216" cy="288" r="4"/><circle cx="226" cy="302" r="4"/><circle cx="212" cy="306" r="4"/><circle cx="386" cy="294" r="4"/><circle cx="376" cy="306" r="4"/><circle cx="391" cy="310" r="4"/></g>
 </g>
 <g class="scarf" stroke="${INK}" stroke-width="10" stroke-linejoin="round">
@@ -55,3 +56,5 @@ ${line('M164 470L182 476M158 500L178 503', 8)}
   <path d="M214 376Q242 362 268 380Q280 402 262 420Q236 432 212 414Q200 394 214 376Z" fill="url(#krama)"/>
 </g>
 `;
+
+export const cat = draw();

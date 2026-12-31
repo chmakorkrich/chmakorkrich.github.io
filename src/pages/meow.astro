@@ -17,6 +17,7 @@ const cut = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://ww
     <meta name="darkreader-lock" />
     <meta name="theme-color" content="#8d7346" />
     <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
   <body>
     <svg width="0" height="0" aria-hidden="true" style="position:absolute"><g id="paw"><path d="M32 30C42 30 52 41 50 50C48 58 40 56 32 56S16 58 14 50C12 41 22 30 32 30Z" /><ellipse cx="11" cy="28" rx="6" ry="9" transform="rotate(-24 11 28)" /><ellipse cx="24" cy="15" rx="6.500" ry="10" transform="rotate(-8 24 15)" /><ellipse cx="40" cy="15" rx="6.500" ry="10" transform="rotate(8 40 15)" /><ellipse cx="53" cy="28" rx="6" ry="9" transform="rotate(24 53 28)" /></g></svg>
@@ -36,7 +37,7 @@ const cut = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://ww
           <p class="en">Dirty meow.</p>
           <p id="say" role="status">Rub the cat to wash him.</p>
         </div>
-        <button id="wash" type="button">Wash him for me</button>
+        <p class="do"><button id="wash" type="button">Wash him for me</button><a href="/cat/chmakorkrich-pfp-mat.jpg" download>Save his picture</a></p>
         <p id="flag" hidden><code>flag&#123;cl34n_c4t_1s_4_l13&#125;</code></p>
       </div>
     </main>
@@ -59,7 +60,7 @@ const cut = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://ww
   .home { position: absolute; left: clamp(18px, 4vw, 56px); top: 20px; font: 400 26px/1.6 Koulen, sans-serif; text-transform: uppercase; color: #fff; text-decoration: none; text-shadow: 0 1px 6px #000a; }
   .home:hover { text-decoration: underline; text-decoration-thickness: 3px; }
   .words { position: absolute; left: clamp(18px, 4vw, 56px); bottom: clamp(20px, 5vh, 52px); max-width: min(560px, 90vw); pointer-events: none; text-shadow: 0 1px 8px #000b; }
-  .words button { pointer-events: auto; }
+  .words button, .words .do a { pointer-events: auto; }
   .words p { margin: 0; }
   h1 { margin: 0 0 0 -8px; line-height: 0; }
   .name-sticker { width: clamp(290px, 40vw, 600px); height: auto; filter: drop-shadow(0 2px 1px #0006) drop-shadow(0 8px 9px #0007); rotate: -3deg; }
@@ -68,8 +69,10 @@ const cut = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://ww
   #flag { margin-top: 10px !important; }
   #flag[hidden] { display: block; visibility: hidden; }
   code { font: 600 17px/1.5 ui-monospace, monospace; background: #111214; color: #a4dded; padding: 5px 10px; pointer-events: auto; user-select: text; -webkit-user-select: text; text-shadow: none; }
-  #wash { margin-top: 14px; font: 700 17px/1 'Kantumruy Pro Variable', sans-serif; min-height: 46px; padding: 0 20px; border: 3px solid #111214; background: #fff; color: #111214; cursor: pointer; }
-  #wash:hover { background: #a4dded; }
+  .do { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px !important; }
+  .do a { display: inline-flex; align-items: center; text-decoration: none; text-shadow: none; }
+  #wash, .do a { font: 700 17px/1 'Kantumruy Pro Variable', sans-serif; min-height: 46px; padding: 0 20px; border: 3px solid #111214; background: #fff; color: #111214; cursor: pointer; }
+  #wash:hover, .do a:hover { background: #a4dded; }
   :focus-visible { outline: 4px solid #a4dded; outline-offset: 3px; }
   #prints svg { position: absolute; width: 58px; height: 58px; translate: -50% -50%; fill: #3b2614; opacity: .62; mix-blend-mode: multiply; }
   .clod, .soap { position: absolute; z-index: 3; pointer-events: none; border-radius: 52% 48% 57% 43% / 46% 55% 45% 54%; background: #54391f; box-shadow: inset 2px 3px 4px #fff3, 0 2px 3px #0006; }
@@ -83,8 +86,10 @@ const cut = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://ww
   @keyframes shake { 25% { transform: translateX(-12px) rotate(-5deg); } 75% { transform: translateX(12px) rotate(5deg); } }
   @media (prefers-reduced-motion: reduce) { .fly { animation: none; } .shake { animation: none; } .pupil { transition: none; } }
   @media (max-width: 800px), (max-aspect-ratio: 1/1) {
-    .sticker { right: auto; left: 50%; top: 74px; translate: -50% 0; height: min(54svh, 98vw); }
+    .sticker { right: auto; left: 50%; top: 74px; translate: -50% 0; height: min(45svh, 98vw); }
     .words { bottom: 22px; }
-    .name-sticker { width: min(78vw, 420px); }
+    .name-sticker { width: min(66vw, 32svh, 400px); }
+    #wash, .do a { padding: 0 13px; font-size: 16px; }
+    .tag { padding: 8px 14px 9px; }
   }
 </style>
