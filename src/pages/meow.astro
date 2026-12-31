@@ -3,7 +3,7 @@ import '@fontsource/koulen';
 import '@fontsource-variable/kantumruy-pro';
 import NameSticker from '../components/NameSticker.astro';
 import { cat, SHAPES } from '../meow/cat.js';
-// The sticker's outline, so the foil shine stays on it
+// The sticker's outline, so the shine stays on it
 const cut = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='30 0 600 650'><g stroke='#000' stroke-width='46' stroke-linejoin='round'>${SHAPES.map((d) => `<path d='${d}'/>`).join('')}</g></svg>`)}")`;
 ---
 <!doctype html>
@@ -54,7 +54,7 @@ const cut = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://ww
   .cat, #mud { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   #mud { mix-blend-mode: multiply; pointer-events: none; }
   .pupil { transition: transform .12s ease-out; }
-  .gloss { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .5s; mix-blend-mode: multiply; background: linear-gradient(112deg, #fff 30%, #a5e6f7 40%, #c9b8f5 46%, #ffb3d1 52%, #ffe79a 58%, #fff 68%) var(--gx, 50%) 0 / 260% 100%; -webkit-mask: var(--cut) center / 100% 100%; mask: var(--cut) center / 100% 100%; }
+  .gloss { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .5s; mix-blend-mode: multiply; background: linear-gradient(112deg, #fff 36%, #cfd4d8 48%, #eceeef 54%, #fff 64%) var(--gx, 50%) 0 / 260% 100%; -webkit-mask: var(--cut) center / 100% 100%; mask: var(--cut) center / 100% 100%; }
   [data-state='clean'] .gloss { opacity: .85; }
   .home { position: absolute; left: clamp(18px, 4vw, 56px); top: 20px; font: 400 26px/1.6 Koulen, sans-serif; text-transform: uppercase; color: #fff; text-decoration: none; text-shadow: 0 1px 6px #000a; }
   .home:hover { text-decoration: underline; text-decoration-thickness: 3px; }
