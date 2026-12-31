@@ -32,8 +32,6 @@ export const results = [
 
 /** Khmer needs taller lines, so any text containing Khmer script is marked as such. */
 export const langOf = (text = '') => (/[\u1780-\u17FF]/.test(text) ? 'km' : 'en');
-/** 12 becomes ១២ */
-export const khmerNumber = (n) => String(n).replace(/\d/g, (d) => '០១២៣៤៥៦៧៨៩'[d]);
 export const postUrl = (post) => `/posts/${post.id}/`;
 export const isoDate = (d) => d.toISOString().slice(0, 10);
 export const fmtDate = (d, month = 'long') =>
@@ -41,7 +39,7 @@ export const fmtDate = (d, month = 'long') =>
 
 // Drafts show in `pnpm dev` only.
 const published = (e) => import.meta.env.DEV || !e.data.draft;
-/** Newest first. `number` counts up from your first post, like chapters. */
+/** Newest first. `number` counts up from your first post. */
 export const getPosts = async () => {
   const posts = (await getCollection('posts', published)).sort((a, b) => b.data.date - a.data.date || a.id.localeCompare(b.id));
   return posts.map((p, i) => Object.assign(p, { number: posts.length - i }));

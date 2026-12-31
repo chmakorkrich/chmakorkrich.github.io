@@ -29,7 +29,7 @@ async function sections(entry) {
 
 export async function GET() {
   const posts = (await getPosts()).map(async (p) => ({
-    kind: `Chapter ${p.number}`, title: p.data.title, url: postUrl(p), about: plain(p.data.description), extra: [p.data.category, ...p.data.tags].join(' '), parts: await sections(p),
+    kind: `Log ${p.number}`, title: p.data.title, url: postUrl(p), about: plain(p.data.description), extra: [p.data.category, ...p.data.tags].join(' '), parts: await sections(p),
   }));
   const terms = (await getGlossary()).map((e) => ({
     kind: 'Glossary', title: e.data.term, url: `/glossary/#${e.id}`, about: plain(e.data.short), extra: [e.data.full, ...e.data.aliases].filter(Boolean).join(' '), parts: [['', '', plain(e.body)]],

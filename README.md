@@ -57,3 +57,8 @@ To host the download here, put the file in `public/files/` and set `link: /files
 - Manga panel shapes: `PAGES` in `src/manga/shapes.js`; halftone dots: `src/manga/halftone.js`
 - Avatar: `src/assets/avatar.jpg` (the favicon and share image in `public/` are separate files)
 - Moving avatar on the home page: `src/scripts/alive.js`. It uses two layers cut from the avatar, so after changing the picture, run the command at the top of `scripts/cut-avatar.py`. To go back to a still picture, remove the `<canvas>` and the last `<script>` from `src/pages/index.astro`
+
+## Khmer motifs
+
+- Krama and temple flower: drawn by `node scripts/khmer.mjs`
+- Angkor Wat behind the avatar and the Bayon face in the footer: made from photos by `scripts/khmer-photos.py`. Both photos are CC0 on Wikimedia Commons: [Angkor Wat, Émile Gsell, 1866, The Met](https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_Ouest_de_la_Grande_Pagode_MET_DP151650.jpg) and [Bayon](https://commons.wikimedia.org/wiki/File:Angkor_Thom_Bayon_(9725019051).jpg)

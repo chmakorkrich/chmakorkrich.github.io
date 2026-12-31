@@ -2,10 +2,10 @@
 import Base from '../layouts/Base.astro';
 import MangaPage from '../components/MangaPage.astro';
 import { paginate } from '../manga/shapes.js';
-import { khmerNumber, getPosts, postUrl, langOf, fmtDate, isoDate } from '../site.js';
+import { getPosts, postUrl, langOf, fmtDate, isoDate } from '../site.js';
 const intro = 'Machine writeups, web exploitation and exam stories, in Khmer and English.';
 const posts = await getPosts();
-// The newest 18 get drawn panels. Older posts move to a plain chapter list below them.
+// The newest 18 get drawn panels. Older posts move to a plain list below them.
 const drawn = posts.slice(0, 18), older = posts.slice(18);
 ---
 <Base title="Writing" description={intro} page="writing">
@@ -14,10 +14,10 @@ const drawn = posts.slice(0, 18), older = posts.slice(18);
     {paginate(drawn).map((list, i) => <MangaPage posts={list} offset={i * 3} />)}
     {older.length > 0 && (
       <section class="panel">
-        <h2>Earlier chapters</h2>
+        <h2>Earlier logs</h2>
         <ol class="chapters">
           {older.map((p) => (
-            <li><a href={postUrl(p)}><b lang="km">{khmerNumber(p.number)}</b><strong lang={langOf(p.data.title)}>{p.data.title}</strong><time datetime={isoDate(p.data.date)}>{fmtDate(p.data.date, 'short')}</time></a></li>
+            <li><a href={postUrl(p)}><b>{p.number}</b><strong lang={langOf(p.data.title)}>{p.data.title}</strong><time datetime={isoDate(p.data.date)}>{fmtDate(p.data.date, 'short')}</time></a></li>
           ))}
         </ol>
       </section>

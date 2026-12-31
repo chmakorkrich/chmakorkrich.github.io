@@ -39,9 +39,9 @@ void main() {
   vec2 uv = offset + at * scale;
   vec3 c = clouds(uv + look * .014);
   // Angkor on the horizon: tinted by the air, sinking into cloud at its feet
-  float a = texture(temple, uv + look * .004).r * (1. - smoothstep(.60, .775, uv.y));
-  a *= mix(1., .62, smoothstep(.55, .95, c.r));
-  c = mix(c, vec3(.09, .40, .52), a * .72);
+  vec2 far = texture(temple, uv + look * .004).rg;
+  vec3 stone = mix(vec3(.05, .33, .45), vec3(.70, .89, .93), smoothstep(.08, .95, far.g));
+  c = mix(c, stone, smoothstep(.06, .96, far.r) * mix(.92, .74, smoothstep(.6, .95, c.r)));
   vec2 f = uv - look * .009;
   f.y += .0016 * sin(t * 1.3) * (1. - f.y) * wind; // breathing
   vec4 s = texture(figure, f - cloth(f));

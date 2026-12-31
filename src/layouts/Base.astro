@@ -4,7 +4,6 @@ import '@fontsource-variable/kantumruy-pro';
 import '@fontsource/iosevka/latin-400.css';
 import '@fontsource/iosevka/latin-700.css';
 import '../styles/site.css';
-import Skyline from '../components/Skyline.astro';
 import Search from '../components/Search.astro';
 import { links, description as siteDescription } from '../site.js';
 
@@ -17,6 +16,7 @@ const nav = [['writing', 'Writing'], ['glossary', 'Glossary'], ['resources', 'Re
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
+    <meta name="darkreader-lock" />
     <title>{title ? `${title} | chmakorkrich` : 'Yun Mony | chmakorkrich'}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
@@ -56,7 +56,6 @@ const nav = [['writing', 'Writing'], ['glossary', 'Glossary'], ['resources', 'Re
           <li><a href="/atom.xml">RSS</a></li>
         </ul>
         <p>The security material here is for authorized assessments, labs, education and CTFs.</p>
-        <Skyline />
       </div>
     </footer>
     <Search />
