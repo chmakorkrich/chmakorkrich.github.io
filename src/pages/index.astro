@@ -5,6 +5,7 @@ import avatar from '../assets/avatar.jpg';
 import figure from '../assets/hero/figure.webp';
 import sky from '../assets/hero/sky.webp';
 import temple from '../assets/khmer/temple.webp';
+import NameSticker from '../components/NameSticker.astro';
 import MangaPage from '../components/MangaPage.astro';
 import Results from '../components/Results.astro';
 import { certs, getPosts, getResources, langOf } from '../site.js';
@@ -15,10 +16,14 @@ const [cwee, cpts, ...others] = certs;
 <Base>
   <div class="page">
     <section class="panel hero">
+      <canvas id="mat" aria-hidden="true"></canvas>
       <div class="hero-text">
-        <h1>Yun Mony</h1>
-        <p class="lead">I like security. I break things to learn how they work, then write it down.</p>
-        <p>A student of the craft, from Cambodia.</p>
+        <h1><NameSticker id="hero" mud /></h1>
+        <div class="hero-tag">
+          <p class="who">Yun Mony <span>chmakorkrich</span></p>
+          <p class="lead">I like security. I break things to learn how they work, then write it down.</p>
+          <p>A student of the craft, from Cambodia.</p>
+        </div>
         <p class="actions">
           <a class="button" href="/writing/">Read the writing</a>
           <a class="button plain" href="/about/">About me</a>
@@ -82,4 +87,5 @@ const [cwee, cpts, ...others] = certs;
     </div>
   </div>
 </Base>
+<script>import '../scripts/hero.js';</script>
 <script>import '../scripts/alive.js';</script>
